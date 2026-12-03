@@ -2,294 +2,430 @@
 <html lang="ja">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>GOMA's LAB | Masahiro Goto Portfolio</title>
-	<style>
-		/* Base Styles */
-		:root {
-			--primary-color: #333;
-			--accent-color: #d4a373;
-			/* カフェラテのような落ち着いた色 */
-			--bg-color: #f9f9f9;
-			--text-color: #444;
-			--white: #ffffff;
-		}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masahiro Goto — Web Engineer</title>
+  <meta name="description" content="Masahiro Goto — Architecture, Security &amp; Applied AI for Web Systems. Webシステムの設計・開発、古いシステムの刷新、脆弱性対応、テスト自動化、業務へのAI導入を手がけています。">
+  <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/ を新ドメインへ差し替え -->
+  <link rel="canonical" href="https://gomagomanomori.f5.si/">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261203b">
+  <script src="./assets/js/main.js?v=20261203b" defer></script>
 
-		body {
-			font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-			margin: 0;
-			padding: 0;
-			color: var(--text-color);
-			background-color: var(--bg-color);
-			line-height: 1.6;
-		}
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Masahiro Goto">
+  <meta property="og:title" content="Masahiro Goto — Architecture, Security &amp; Applied AI for Web Systems.">
+  <meta property="og:description" content="2016年からWebシステムの設計・開発・保守に携わっています。レガシー環境の刷新や脆弱性対応、テスト自動化、業務へのAI導入が主な領域です。">
+  <meta property="og:url" content="https://gomagomanomori.f5.si/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@gomagomanomori">
+  <meta name="twitter:title" content="Masahiro Goto — Web Engineer">
+  <meta name="twitter:description" content="Architecture, Security &amp; Applied AI for Web Systems.">
 
-		a {
-			text-decoration: none;
-			color: inherit;
-			transition: 0.3s;
-		}
-
-		ul {
-			list-style: none;
-			padding: 0;
-		}
-
-		/* Header */
-		header {
-			background: var(--white);
-			padding: 20px 40px;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-			position: sticky;
-			top: 0;
-			z-index: 100;
-		}
-
-		.logo {
-			font-size: 1.5rem;
-			font-weight: bold;
-			letter-spacing: 1px;
-		}
-
-		.logo span {
-			color: var(--accent-color);
-		}
-
-		/* Hero Section */
-		.hero {
-			background: var(--white);
-			padding: 100px 20px;
-			text-align: center;
-			border-bottom: 1px solid #eee;
-		}
-
-		.hero h1 {
-			font-size: 3rem;
-			margin-bottom: 10px;
-			letter-spacing: 2px;
-		}
-
-		.hero p {
-			font-size: 1.2rem;
-			color: #888;
-			margin-bottom: 30px;
-		}
-
-		/* Container */
-		.container {
-			max-width: 1000px;
-			margin: 0 auto;
-			padding: 60px 20px;
-		}
-
-		/* Section Titles */
-		h2.section-title {
-			text-align: center;
-			font-size: 2rem;
-			margin-bottom: 40px;
-			position: relative;
-			display: inline-block;
-			width: 100%;
-		}
-
-		h2.section-title::after {
-			content: "";
-			display: block;
-			width: 50px;
-			height: 3px;
-			background: var(--accent-color);
-			margin: 10px auto 0;
-		}
-
-		/* Featured App (Card Style) */
-		.featured-app {
-			background: var(--white);
-			border-radius: 12px;
-			overflow: hidden;
-			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-			display: flex;
-			flex-wrap: wrap;
-			margin-bottom: 60px;
-		}
-
-		.app-image {
-			flex: 1;
-			min-width: 300px;
-			background-color: #eee;
-			/* ここにご自身の写真やアプリのスクショを入れると良いです */
-			background-image: url('./sweets-palette/assets/top-COhXmizV.png');
-			background-size: cover;
-			background-position: center;
-			min-height: 300px;
-		}
-
-		.app-content {
-			flex: 1;
-			padding: 40px;
-			min-width: 300px;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-		}
-
-		.tag {
-			display: inline-block;
-			background: var(--accent-color);
-			color: var(--white);
-			padding: 4px 12px;
-			border-radius: 20px;
-			font-size: 0.8rem;
-			margin-bottom: 15px;
-			width: fit-content;
-		}
-
-		.app-content h3 {
-			font-size: 1.8rem;
-			margin: 0 0 15px;
-		}
-
-		.app-content p {
-			margin-bottom: 25px;
-			color: #666;
-		}
-
-		.btn {
-			display: inline-block;
-			background: var(--primary-color);
-			color: var(--white);
-			padding: 12px 30px;
-			border-radius: 6px;
-			font-weight: bold;
-			text-align: center;
-		}
-
-		.btn:hover {
-			background: var(--accent-color);
-		}
-
-		/* About Section */
-		.about-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-			gap: 30px;
-		}
-
-		.about-card {
-			background: var(--white);
-			padding: 30px;
-			border-radius: 8px;
-			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-		}
-
-		.about-card h3 {
-			border-bottom: 1px solid #eee;
-			padding-bottom: 10px;
-			margin-bottom: 15px;
-		}
-
-		/* Footer */
-		footer {
-			background: #333;
-			color: #ccc;
-			padding: 40px 20px;
-			text-align: center;
-			font-size: 0.9rem;
-		}
-
-		footer a {
-			color: #fff;
-			margin: 0 10px;
-		}
-
-		footer a:hover {
-			text-decoration: underline;
-		}
-
-		/* Responsive */
-		@media (max-width: 768px) {
-			.hero h1 {
-				font-size: 2rem;
-			}
-
-			.app-content {
-				padding: 25px;
-			}
-		}
-	</style>
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Masahiro Goto",
+    "jobTitle": "Web Engineer",
+    "url": "https://gomagomanomori.f5.si/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Tokyo",
+      "addressLocality": "Setagaya",
+      "addressCountry": "JP"
+    },
+    "sameAs": [
+      "https://x.com/gomagomanomori",
+      "https://github.com/mochigoma09",
+      "https://youtrust.jp/users/8345e85ca69f403b42c591480527ffee"
+    ],
+    "knowsAbout": [
+      "PHP",
+      "Laravel",
+      "CakePHP",
+      "Ruby on Rails",
+      "WordPress",
+      "Web Application Security",
+      "Playwright E2E Automation",
+      "AWS Bedrock",
+      "Gemini API"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <!-- Layer 1: Living Architectural Light Canvas & Film Grain -->
+  <canvas id="ambient-canvas" class="ambient-canvas" width="320" height="200" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-	<header>
-		<div class="logo">GOMA's <span>LAB</span></div>
-	</header>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-	<section class="hero">
-		<h1>Engineering & Creative</h1>
-		<p>Masahiro Goto Portfolio / Web Apps</p>
-	</section>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="site-brand">Masahiro Goto</a>
 
-	<main class="container">
+      <div class="header-nav-wrap">
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="#practice" class="site-nav__link">Practice</a>
+          <a href="#works" class="site-nav__link">Works</a>
+          <a href="#lab" class="site-nav__link">Lab</a>
+          <a href="#about" class="site-nav__link">About</a>
+          <a href="./contact.html" class="site-nav__link site-nav__link--contact">Contact &rarr;</a>
+        </nav>
 
-		<h2 class="section-title">Projects</h2>
-		<div class="featured-app">
-			<div class="app-image">
-			</div>
-			<div class="app-content">
-				<span class="tag">Laravel / AI Logic</span>
-				<h3>Sweets Palette</h3>
-				<p><strong>「その診断に、論理はあるか？」</strong></p>
-				<p>MBTIやLOVE Typeなど、溢れる診断ツールの中で「確かな納得感」を追求。GoogleのAI（Gemini）を介し、心理学的整合性を徹底的にチューニングした次世代の16タイプ診断です。</p>
-				<p>エンジニアとしての論理的アプローチと、カメラマンとして個性を切り取ってきた感性を融合。あなたの深層心理を「スイーツ」という形で美しく、正確に描き出します。</p>
-				<a href="/sweets-palette/" class="btn">診断をはじめる</a>
-			</div>
-		</div>
-		<div class="featured-app" style="margin-top: 40px;">
-			<div class="app-image" style="background-image: url('./aquratum/hero-bg.png');">
-			</div>
-			<div class="app-content">
-				<span class="tag">Vue.js 3 / Tailwind CSS</span>
-				<h3>Aquratum Official Website Project</h3>
-				<p><strong>「160万年前の地層と深層地下水」をコードで表現する</strong></p>
-				<p>地元・東京都昭島市発の架空アイドルグループ「Aquratum」の公式サイト。Geminiを活用した独自の世界観構築と、最新のWeb技術を融合させたコンセプト実証プロジェクトです。</p>
-				<p>Vue 3のComposition APIを用いたリアクティブなUI、Tailwind
-					CSSによるグラスモーフィズム、そしてモバイルアクセスが9割を超えるアイドルファン層を想定した超・垂直統合型モバイルファースト設計を実装。単なるデザインに留まらず、予約導線の最適化までをシミュレートしています。
-				</p>
-				<a href="/aquratum/" class="btn">プロジェクトを見る</a>
-			</div>
-		</div>
+        <button id="mobile-nav-open" type="button" class="drawer-trigger" aria-expanded="false" aria-controls="mobile-nav-dialog">
+          Menu
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-		<section id="about">
-			<h2 class="section-title">About Me</h2>
-			<div class="about-grid">
-				<div class="about-card">
-					<h3>Profile</h3>
-					<p><strong>後藤 将宏 (Goma-chan)</strong></p>
-					<p>東京都世田谷区在住。</p>
-					<p>WebエンジニアとしてSI/SES業界で活動する傍ら、個人開発やカメラマン（ポートレート・コスプレ）としても活動中。</p>
-				</div>
-				<div class="about-card">
-					<h3>Skills</h3>
-					<p><strong>Engineering:</strong> PHP, Laravel, HTML/CSS, JavaScript, SQL</p>
-					<p><strong>Creative:</strong> Photography, Retouching</p>
-				</div>
-			</div>
-		</section>
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-dialog" class="nav-drawer" aria-labelledby="mobile-nav-title">
+    <div class="nav-drawer__header">
+      <span id="mobile-nav-title" class="nav-drawer__label">Navigation</span>
+      <button id="mobile-nav-close" type="button" class="nav-drawer__close">Close</button>
+    </div>
+    <nav class="nav-drawer__list" aria-label="Mobile Navigation">
+      <a href="#practice" class="nav-drawer__link"><span>Practice</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="#works" class="nav-drawer__link"><span>Works</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="#lab" class="nav-drawer__link"><span>Lab</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="#about" class="nav-drawer__link"><span>About</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="./contact.html" class="nav-drawer__link"><span>Contact</span><span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </dialog>
 
-	</main>
+  <main id="main-content">
+    <!-- Scene 1: Opening / Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="grid-12 hero__grid">
+          <div class="hero__main">
+            <span class="hero__eyebrow" data-reveal="fade">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Web Engineer &mdash; Tokyo &middot; <time id="jst-clock" class="jst-clock">JST</time></span>
+            </span>
+            <h1 id="hero-heading" class="hero__title">
+              <span class="line-mask"><span class="line-inner">Architecture, Security &amp;</span></span>
+              <span class="line-mask"><span class="line-inner">Applied AI for Web Systems.</span></span>
+            </h1>
+            <p class="hero__bio" data-reveal="fade" data-delay="1">
+              2016年からWebシステムの設計・開発・保守に携わっています。レガシー環境の刷新や脆弱性対応、テスト自動化、業務へのAI導入が主な領域です。
+            </p>
+            <div class="hero__links" data-reveal="fade" data-delay="2">
+              <a href="./contact.html" class="text-action">
+                <span>Contact</span>
+                <span class="text-action__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#works" class="text-action text-action--muted">
+                <span>Works</span>
+                <span class="text-action__arrow" aria-hidden="true">&darr;</span>
+              </a>
+            </div>
+          </div>
 
-	<footer>
-		<p>
-			<a href="/privacy-policy.html">プライバシーポリシー</a> |
-			<a href="/contact.html">お問い合わせ</a>
-		</p>
-		<p>&copy; 2025 Masahiro Goto. All Rights Reserved.</p>
-	</footer>
+          <!-- Photo Slot 01 -->
+          <figure class="hero__media">
+            <div class="photo-frame photo-frame--hero">
+              <img src="./assets/images/photo-01.webp" alt="Monochrome architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img" width="1200" height="1500">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
 
+    <!-- Scene 2: Practice -->
+    <section id="practice" class="chapter" aria-labelledby="practice-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="chapter__aside" data-reveal="fade">
+            <h2 id="practice-heading" class="chapter__heading">Practice</h2>
+          </div>
+
+          <div class="chapter__body">
+            <div class="rule-line" aria-hidden="true"></div>
+            <ul class="practice-list">
+              <li class="practice-row" data-reveal="fade">
+                <span class="practice-row__num">01</span>
+                <div class="practice-row__title">
+                  Advisory &amp; Audit
+                  <span class="practice-row__sub">技術相談・調査</span>
+                </div>
+                <p class="practice-row__desc">
+                  外注見積もりやシステム構成の確認、ドキュメントのない既存システムの調査、老朽化した環境のリスク整理と刷新方針の検討など。スポット相談から技術顧問まで対応しています。
+                </p>
+              </li>
+
+              <li class="practice-row" data-reveal="fade" data-delay="1">
+                <span class="practice-row__num">02</span>
+                <div class="practice-row__title">
+                  Modernization &amp; Security
+                  <span class="practice-row__sub">システム刷新・セキュリティ</span>
+                </div>
+                <p class="practice-row__desc">
+                  レガシーPHPや古いフレームワークの段階的な刷新、脆弱性診断で指摘された箇所の改修、プラグインに頼らないWordPress構築、E2Eテストの自動化などを行っています。
+                </p>
+              </li>
+
+              <li class="practice-row" data-reveal="fade" data-delay="2">
+                <span class="practice-row__num">03</span>
+                <div class="practice-row__title">
+                  Applied AI
+                  <span class="practice-row__sub">AI導入・業務自動化</span>
+                </div>
+                <p class="practice-row__desc">
+                  個人情報の扱いや既存サーバーの制約を踏まえたうえで、生成AIやローカルLLMを実務のワークフローに無理なく組み込む設計・実装を行っています。
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Works -->
+    <section id="works" class="chapter" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="chapter__aside" data-reveal="fade">
+            <h2 id="works-heading" class="chapter__heading">Works</h2>
+          </div>
+
+          <div class="chapter__body">
+            <div class="rule-line" aria-hidden="true"></div>
+            <div class="works-index">
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">動画配信システムの刷新調査・経理業務のAI自動化</span>
+                  <span class="work-item__year">2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">古いRailsシステムの刷新に向けた影響調査と、DB更新・脆弱性リスクの整理、移行方針の比較および機能別の見積もりを作成しました。あわせて、請求書PDFやCSVからAWS Bedrockで経理用の変換マスタを自動生成する仕組みを設計から開発まで担当しています。</p>
+                  <p class="work-item__stack">AWS &middot; Bedrock &middot; Ruby on Rails &middot; Python &middot; TypeScript &middot; React &middot; MySQL</p>
+                </div>
+              </details>
+
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">大手決済システムの管理画面開発・セキュリティ改修</span>
+                  <span class="work-item__year">2025–2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">LaravelとAzureを用いた管理画面の設計・実装と、画面遷移ごとにトークンを更新する独自のCSRF対策を組み込みました。レガシーな審査系システムの刷新では、テスト項目書とPlaywrightを連動させた自動回帰テストの仕組みや脆弱性評価も手がけています。</p>
+                  <p class="work-item__stack">PHP &middot; Laravel &middot; Azure &middot; Playwright &middot; Python &middot; Figma</p>
+                </div>
+              </details>
+
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">大学向け申請システムの段階刷新・保守</span>
+                  <span class="work-item__year">2022–2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">複数大学で運用されている申請システムで、古いPHPやフレームワーク、DBのバージョンアップをサービスを止めずに段階的に進めました。テストケースの自動生成や画面比較テスト、自動テスト整備、脆弱性対応から本番切り替えまで継続して担当しています。</p>
+                  <p class="work-item__stack">PHP &middot; Laravel &middot; CakePHP &middot; AWS &middot; MySQL &middot; Docker &middot; PHPUnit</p>
+                </div>
+              </details>
+
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">家賃保証システムのAPI化・刷新支援</span>
+                  <span class="work-item__year">2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">レガシーPHPで作られた既存システムのLaravel API化をリードしました。共通DB処理の整理や検証用データの保護設計、並行開発でのデグレ防止に向けた差分チェック、AIツールを活用した開発ルールの整備を行っています。</p>
+                  <p class="work-item__stack">PHP &middot; Laravel &middot; MySQL &middot; MariaDB &middot; Docker &middot; Git</p>
+                </div>
+              </details>
+
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">共有サーバー環境での案件メールAI解析システム</span>
+                  <span class="work-item__year">2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">常駐プロセスが使えずWAFの誤検知も起きやすい共有サーバー環境で、cronによる非同期処理とGemini APIを使ったメール解析システムを開発しました。不要案件の自動学習やWAF回避の工夫、エラー通知から原因を半自動で追える仕組みまで組み込んでいます。</p>
+                  <p class="work-item__stack">Laravel &middot; Livewire &middot; MySQL &middot; Gemini API &middot; Backlog API &middot; Slack</p>
+                </div>
+              </details>
+
+              <details class="work-item" data-reveal="fade">
+                <summary class="work-item__summary">
+                  <span class="work-item__title">WordPress標準構成・予約決済・EC開発</span>
+                  <span class="work-item__year">2019–2026</span>
+                  <span class="work-item__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="work-item__detail">
+                  <p class="work-item__desc">外部プラグインに頼らず標準機能だけで保守しやすく組むWordPress構成を整備しました。そのほか介護系サービスの仕様整理、Stripeを使った予約決済の開発、EC-CUBE・Shopify構築、Flutterアプリの改修とE2Eテストなどを手がけています。</p>
+                  <p class="work-item__stack">WordPress (Core API) &middot; EC-CUBE &middot; Shopify &middot; Stripe &middot; Flutter &middot; Vue.js</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Photographic Interlude (Slots 02 & 03) -->
+    <section class="interlude" aria-label="Photography">
+      <div class="container">
+        <div class="grid-12">
+          <figure class="interlude__wide">
+            <div class="photo-frame photo-frame--wide">
+              <img src="./assets/images/photo-02.webp" alt="Monochrome geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img" width="1500" height="1000" loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="interlude__tall">
+            <div class="photo-frame photo-frame--tall">
+              <img src="./assets/images/photo-03.webp" alt="Monochrome concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img" width="1050" height="1400" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5A: Lab -->
+    <section id="lab" class="chapter" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="chapter__aside" data-reveal="fade">
+            <h2 id="lab-heading" class="chapter__heading">Lab</h2>
+          </div>
+
+          <div class="chapter__body">
+            <div class="rule-line" aria-hidden="true"></div>
+            <ul class="lab-list">
+              <li class="lab-row" data-reveal="fade">
+                <span class="lab-row__name">Zero-Cost Secure AI</span>
+                <div>
+                  <p class="lab-row__desc">ランニングコストをかけずに運用することを前提に、アプリ層での暗号化や個人情報の自動マスク、CSRF対策、実通信のE2Eテストまで検証した個人実験です。</p>
+                  <span class="lab-row__meta">Next.js · TypeScript · Web Crypto · Argon2</span>
+                </div>
+              </li>
+
+              <li class="lab-row" data-reveal="fade" data-delay="1">
+                <span class="lab-row__name">Local LLM × LINE RAG</span>
+                <div>
+                  <p class="lab-row__desc">自宅のMac mini上で動かしているローカルLLMとLINEを連携させ、ユーザーごとの情報切り替えやVPN経由の安全な公開、回答品質の自動評価を試しています。</p>
+                  <span class="lab-row__meta">Dify · Ollama · Node.js · OpenVPN</span>
+                </div>
+              </li>
+
+              <li class="lab-row" data-reveal="fade" data-delay="2">
+                <div class="lab-row__name">
+                  <a href="/sweets-palette/" class="lab-row__link">Sweets Palette <span aria-hidden="true">&#8599;</span></a>
+                </div>
+                <div>
+                  <p class="lab-row__desc">Gemini APIの出力安定性やプロンプト設計を検証するために作った、16タイプ診断のWebアプリです。</p>
+                  <span class="lab-row__meta">Laravel · Gemini API</span>
+                </div>
+              </li>
+
+              <li class="lab-row" data-reveal="fade" data-delay="3">
+                <div class="lab-row__name">
+                  <a href="/aquratum/" class="lab-row__link">Aquratum Prototype <span aria-hidden="true">&#8599;</span></a>
+                </div>
+                <div>
+                  <p class="lab-row__desc">Vue 3とTailwind CSSで、スマートフォンでの見やすさと予約導線を試作したプロトタイプです。</p>
+                  <span class="lab-row__meta">Vue.js · Vite · Tailwind CSS</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5B: Stack -->
+    <section id="stack" class="chapter" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="chapter__aside" data-reveal="fade">
+            <h2 id="stack-heading" class="chapter__heading">Stack</h2>
+          </div>
+
+          <div class="chapter__body">
+            <div class="rule-line" aria-hidden="true"></div>
+            <dl class="stack-dl">
+              <div class="stack-dl__row" data-reveal="fade">
+                <dt>Backend</dt>
+                <dd>PHP, Laravel, Livewire, CakePHP, WordPress, Ruby on Rails, EC-CUBE, Python, Node.js</dd>
+              </div>
+              <div class="stack-dl__row" data-reveal="fade" data-delay="1">
+                <dt>Frontend</dt>
+                <dd>HTML / CSS, SCSS, Tailwind CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Flutter, Figma</dd>
+              </div>
+              <div class="stack-dl__row" data-reveal="fade" data-delay="2">
+                <dt>AI &amp; QA</dt>
+                <dd>AWS Bedrock, Gemini API, Dify, Ollama, GAS, Playwright, PHPUnit, Laravel Dusk</dd>
+              </div>
+              <div class="stack-dl__row" data-reveal="fade" data-delay="3">
+                <dt>Infra &amp; Security</dt>
+                <dd>AWS, Azure, Linux, Apache, PHP-FPM, Docker, MySQL, MariaDB, PostgreSQL, SQLite, Git</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scene 6: Dark Closing Band (About, Contact & Footer) -->
+  <section id="about" class="closing-band" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="grid-12">
+        <div class="closing-about" data-reveal="fade">
+          <h2 id="about-heading" class="closing__heading">About</h2>
+          <p class="closing-about__name">Masahiro Goto</p>
+          <p class="closing-about__text">
+            東京を拠点に、2016年からWebエンジニアとして活動しています。フリーランス期間を経て、現在は正社員のかたわら副業で開発や技術相談を受けています。基本情報技術者。宣材やポートレート、街撮りなどの写真撮影も承っています。
+          </p>
+          <p class="closing-about__stance">
+            あとからトラブル対応に追われるのが苦手なので、最初に穴を塞いでテストや定型作業を仕組み化しておくのが好きです。
+          </p>
+        </div>
+
+        <div class="closing-contact" data-reveal="fade" data-delay="1">
+          <h2 class="closing__heading">Contact</h2>
+          <p class="closing-contact__lead">
+            技術顧問や外注見積もりの確認、古いシステムの調査・改修、業務へのAI導入など。仕様が固まる前や見積書1枚の段階から相談できます。
+          </p>
+          <nav class="contact-links" aria-label="Contact Channels">
+            <a href="https://x.com/gomagomanomori" class="contact-links__item" target="_blank" rel="noopener noreferrer">
+              <span>X (@gomagomanomori)<span class="u-visually-hidden">（新しいタブで開きます）</span></span>
+              <span class="contact-links__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="https://youtrust.jp/users/8345e85ca69f403b42c591480527ffee" class="contact-links__item" target="_blank" rel="noopener noreferrer">
+              <span>YOUTRUST<span class="u-visually-hidden">（新しいタブで開きます）</span></span>
+              <span class="contact-links__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Masahiro Goto</span>
+        <div class="footer-links">
+          <a href="./contact.html">Contact</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+        </div>
+        <span>Zero dependencies &middot; Strict CSP</span>
+      </footer>
+    </div>
+  </section>
 </body>
 
 </html>

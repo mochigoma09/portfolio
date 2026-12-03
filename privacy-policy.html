@@ -2,53 +2,113 @@
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8">
-    <title>プライバシーポリシー | GOMA's LAB</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            line-height: 1.8;
-            color: #333;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        h1 {
-            border-bottom: 2px solid #d4a373;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            margin-top: 30px;
-            font-size: 1.2rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Masahiro Goto</title>
+  <meta name="description" content="Masahiro Goto ポートフォリオサイトにおける個人情報およびアクセス情報の取扱い方針。">
+  <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/privacy-policy.html を新ドメインへ差し替え -->
+  <link rel="canonical" href="https://gomagomanomori.f5.si/privacy-policy.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261203b">
+  <script src="./assets/js/main.js?v=20261203b" defer></script>
 </head>
 
 <body>
-    <h1>プライバシーポリシー</h1>
+  <canvas id="ambient-canvas" class="ambient-canvas" width="320" height="200" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <p>当サイト（GOMA's LAB）は、提供するサービスにおける個人情報の取扱いについて、以下の通りプライバシーポリシーを定めます。</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="site-brand">Masahiro Goto</a>
 
-    <h2>1. 広告の配信について</h2>
-    <p>当サイトは、第三者配信の広告サービス「Google
-        アドセンス」を利用しています。広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。これによってユーザーのブラウザを識別できるようになりますが、個人を特定するものではありません。Cookieを無効にする方法やGoogleアドセンスに関する詳細は「<a
-            href="https://policies.google.com/technologies/ads?hl=ja">広告 – ポリシーと規約 – Google</a>」をご確認ください。</p>
+      <div class="header-nav-wrap">
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="./#practice" class="site-nav__link">Practice</a>
+          <a href="./#works" class="site-nav__link">Works</a>
+          <a href="./#lab" class="site-nav__link">Lab</a>
+          <a href="./#about" class="site-nav__link">About</a>
+          <a href="./contact.html" class="site-nav__link site-nav__link--contact">Contact &rarr;</a>
+        </nav>
 
-    <h2>2. アクセス解析ツールについて</h2>
-    <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しています。トラフィックデータは匿名で収集されており、個人を特定するものではありません。
-    </p>
+        <button id="mobile-nav-open" type="button" class="drawer-trigger" aria-expanded="false" aria-controls="mobile-nav-dialog">
+          Menu
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-    <h2>3. 免責事項</h2>
-    <p>当サイトからのリンクやバナーなどで移動したサイトで提供される情報、サービス等について一切の責任を負いません。また、当サイトのコンテンツ・情報について、できる限り正確な情報を提供するよう努めておりますが、正確性や安全性を保証するものではありません。情報が古くなっていることもございます。当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますのでご了承ください。
-    </p>
+  <dialog id="mobile-nav-dialog" class="nav-drawer" aria-labelledby="mobile-nav-title">
+    <div class="nav-drawer__header">
+      <span id="mobile-nav-title" class="nav-drawer__label">Navigation</span>
+      <button id="mobile-nav-close" type="button" class="nav-drawer__close">Close</button>
+    </div>
+    <nav class="nav-drawer__list" aria-label="Mobile Navigation">
+      <a href="./#practice" class="nav-drawer__link"><span>Practice</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="./#works" class="nav-drawer__link"><span>Works</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="./#lab" class="nav-drawer__link"><span>Lab</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="./#about" class="nav-drawer__link"><span>About</span><span aria-hidden="true">&rarr;</span></a>
+      <a href="./contact.html" class="nav-drawer__link"><span>Contact</span><span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </dialog>
 
-    <h2>4. 著作権について</h2>
-    <p>当サイトで掲載している文章や画像などにつきましては、無断転載することを禁止します。当サイトは著作権や肖像権の侵害を目的としたものではありません。著作権や肖像権に関して問題がございましたら、お問い合わせフォームよりご連絡ください。迅速に対応いたします。
-    </p>
+  <main id="main-content" class="subpage-main">
+    <div class="container">
+      <div class="subpage-crumb">
+        <a href="./">&larr; Masahiro Goto</a>
+      </div>
 
-    <p>策定日：2026年1月1日</p>
+      <header class="subpage-header">
+        <h1 class="subpage-title">
+          <span class="line-mask"><span class="line-inner">Privacy Policy</span></span>
+        </h1>
+        <p class="subpage-lead" data-reveal="fade" data-delay="1">
+          当サイトにおける個人情報およびご相談情報の取扱い方針。
+        </p>
+      </header>
+
+      <div class="prose" data-reveal="fade" data-delay="2">
+        <h2>1. 取得する情報と利用目的</h2>
+        <p>
+          SNS（X / YOUTRUST等）や個別メールを通じたご相談に際し、お名前、会社名、メールアドレス、ご相談内容等の情報を取得する場合があります。取得した情報は、ご相談への回答、見積・提案・契約手続き、および受託業務の遂行にのみ利用します。
+        </p>
+
+        <h2>2. 第三者への提供</h2>
+        <p>
+          取得した個人情報および業務上の秘密情報は、ご本人の同意がある場合または法令に基づく場合を除き、第三者に開示・提供しません。
+        </p>
+
+        <h2>3. 広告・トラッキング</h2>
+        <p>
+          当サイトは静的HTMLで構成されており、第三者配信の広告サービスやサードパーティ製トラッキングスクリプトは一切設置していません。ホスティング基盤の標準アクセスログがセキュリティ維持のために記録される場合がありますが、個人特定の目的では使用しません。
+        </p>
+
+        <h2>4. 免責事項・著作権</h2>
+        <p>
+          外部リンク先の情報・サービスについて責任を負いかねます。また、掲載されている文章・ソースコード・図版・写真の無断転載・複製を禁じます。
+        </p>
+
+        <div class="prose-meta">
+          策定日：2026年1月1日 ／ 改定日：2026年12月3日<br>
+          Operator: Masahiro Goto
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="closing-band" aria-label="Footer">
+    <div class="container">
+      <footer class="site-footer">
+        <span>&copy; 2026 Masahiro Goto</span>
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <span>Zero dependencies &middot; Strict CSP</span>
+      </footer>
+    </div>
+  </section>
 </body>
 
 </html>
