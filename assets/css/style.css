@@ -643,7 +643,8 @@ html.js-ready .photo-frame.is-inview {
   opacity: 1;
 }
 
-.photo-frame--hero {
+.photo-frame--hero,
+.photo-frame--portrait {
   aspect-ratio: 4 / 5;
 }
 
@@ -655,18 +656,36 @@ html.js-ready .photo-frame.is-inview {
   aspect-ratio: 3 / 4;
 }
 
+.photo-frame--cinema {
+  aspect-ratio: 16 / 9;
+}
+
+.photo-frame--cinema-soft {
+  aspect-ratio: 16 / 10;
+}
+
 .photo-frame__img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
   transform: translate3d(0, var(--py, 0px), 0) scale(1.08);
-  transition: transform 0.85s var(--ease-expo);
+  transition:
+    transform 0.85s var(--ease-expo),
+    filter 1.85s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
+}
+
+.photo-frame.is-colored .photo-frame__img,
+.photo-frame:focus-visible .photo-frame__img,
+.photo-frame:focus-within .photo-frame__img {
+  filter: grayscale(0) contrast(1);
 }
 
 @media (hover: hover) {
   .photo-frame:hover .photo-frame__img {
+    filter: grayscale(0) contrast(1);
     transform: translate3d(0, var(--py, 0px), 0) scale(1.115);
   }
 }
@@ -843,7 +862,7 @@ html.js-ready .photo-frame.is-inview {
 
 .work-item__summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 6.5rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
   align-items: baseline;
   column-gap: 1rem;
   min-height: 4rem;
@@ -870,15 +889,6 @@ html.js-ready .photo-frame.is-inview {
   .work-item:hover .work-item__title {
     transform: translateX(4px);
   }
-}
-
-.work-item__year {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-meta);
-  color: var(--ink-muted);
-  text-align: right;
-  white-space: nowrap;
 }
 
 .work-item__toggle {
@@ -919,35 +929,21 @@ html.js-ready .photo-frame.is-inview {
 }
 
 @media (max-width: 639px) {
-  .work-item__summary {
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-    row-gap: 0.25rem;
-  }
-
-  .work-item__title {
-    grid-column: 1;
-  }
-
-  .work-item__year {
-    grid-column: 1;
-    text-align: left;
-  }
-
-  .work-item__toggle {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .work-item__detail {
     padding: 0 0 1.5rem 0;
   }
 }
 
 /* ==========================================================================
-   Scene 4: Photographic Interlude (Asymmetric 2-Slot Diptych)
+   Scene 4: Photographic Interludes & Closing 4-Plate Spread
    ========================================================================== */
 .interlude {
   padding-bottom: var(--space-chapter);
+}
+
+.interlude__offset {
+  grid-column: 4 / span 9;
+  margin: 0;
 }
 
 .interlude__wide {
@@ -960,15 +956,52 @@ html.js-ready .photo-frame.is-inview {
   margin: 5rem 0 0;
 }
 
-@media (max-width: 900px) {
-  .interlude__wide {
-    grid-column: span 12;
-  }
+.spread__a {
+  grid-column: 1 / span 5;
+  margin: 0;
+}
 
-  .interlude__tall {
+.spread__b {
+  grid-column: 7 / span 6;
+  margin: 4.5rem 0 0;
+}
+
+.spread__c {
+  grid-column: 2 / span 6;
+  margin: 2rem 0 0;
+}
+
+.spread__d {
+  grid-column: 9 / span 4;
+  margin: -1rem 0 0;
+}
+
+@media (max-width: 900px) {
+  .interlude__offset,
+  .interlude__wide,
+  .interlude__tall,
+  .spread__a,
+  .spread__b,
+  .spread__c,
+  .spread__d {
     grid-column: span 12;
     margin-top: 0;
-    max-width: 22rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 900px) {
+  .interlude__tall,
+  .spread__a,
+  .spread__d {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .interlude__tall,
+  .spread__a,
+  .spread__d {
+    max-width: 100%;
   }
 }
 
@@ -1106,12 +1139,6 @@ html.js-ready .photo-frame.is-inview {
 
 .closing-about__text {
   color: var(--ink-dark-body);
-  margin-bottom: 1.25rem;
-}
-
-.closing-about__stance {
-  font-size: var(--fs-meta);
-  color: var(--ink-dark-muted);
 }
 
 .closing-contact__lead {
@@ -1346,6 +1373,10 @@ html.js-ready .photo-frame.is-inview {
     transform: none !important;
     transition: none !important;
     will-change: auto !important;
+  }
+
+  .photo-frame__img {
+    filter: none !important;
   }
 
   *,

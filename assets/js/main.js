@@ -129,6 +129,9 @@
       } else if (!reduceMotionQuery.matches && !rafId) {
         rafId = window.requestAnimationFrame(tick);
       }
+      if (reduceMotionQuery.matches && typeof developAllPhotos === "function") {
+        developAllPhotos();
+      }
       updateParallaxAndScroll();
       drawAmbientCanvas(performance.now());
     });
@@ -186,6 +189,94 @@
     revealTargets.forEach(function (el) {
       el.classList.add("is-inview");
     });
+  }
+
+  /* ========================================================================
+     2B. Monochrome-to-Color Film Development (First View & Focus/Hover)
+     ======================================================================== */
+  var photoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame"));
+  var colorStates = typeof WeakMap === "function" ? new WeakMap() : null;
+  var colorObserver = null;
+
+  function getColorState(frame) {
+    if (!colorStates) return null;
+    var st = colorStates.get(frame);
+    if (!st) {
+      st = { timerId: 0 };
+      colorStates.set(frame, st);
+    }
+    return st;
+  }
+
+  function clearDevelopTimer(frame) {
+    var st = getColorState(frame);
+    if (st && st.timerId) {
+      window.clearTimeout(st.timerId);
+      st.timerId = 0;
+    }
+  }
+
+  function developColor(frame) {
+    if (!frame) return;
+    clearDevelopTimer(frame);
+    if (!frame.classList.contains("is-colored")) {
+      frame.classList.add("is-colored");
+    }
+    if (colorObserver) {
+      colorObserver.unobserve(frame);
+    }
+  }
+
+  function developAllPhotos() {
+    photoFrames.forEach(function (frame) {
+      developColor(frame);
+    });
+  }
+
+  if (photoFrames.length > 0) {
+    photoFrames.forEach(function (frame) {
+      var triggerNow = function () {
+        developColor(frame);
+      };
+      frame.addEventListener("focusin", triggerNow);
+      frame.addEventListener("focus", triggerNow);
+      frame.addEventListener("pointerenter", triggerNow, { passive: true });
+      frame.addEventListener("pointerdown", triggerNow, { passive: true });
+    });
+
+    if (reduceMotionQuery.matches || !("IntersectionObserver" in window)) {
+      developAllPhotos();
+    } else {
+      colorObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var frame = entry.target;
+            if (frame.classList.contains("is-colored")) {
+              if (colorObserver) colorObserver.unobserve(frame);
+              return;
+            }
+            if (entry.isIntersecting) {
+              var st = getColorState(frame);
+              if (st && st.timerId) return;
+              var delay = frame.classList.contains("photo-frame--hero") ? 220 : 140;
+              var tid = window.setTimeout(function () {
+                developColor(frame);
+              }, delay);
+              if (st) {
+                st.timerId = tid;
+              }
+            } else {
+              clearDevelopTimer(frame);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -4% 0px", threshold: 0.12 }
+      );
+
+      photoFrames.forEach(function (frame) {
+        colorObserver.observe(frame);
+      });
+    }
   }
 
   /* ========================================================================

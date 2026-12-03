@@ -9,8 +9,8 @@
   <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/ を新ドメインへ差し替え -->
   <link rel="canonical" href="https://gomagomanomori.f5.si/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261203b">
-  <script src="./assets/js/main.js?v=20261203b" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261204a">
+  <script src="./assets/js/main.js?v=20261204a" defer></script>
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
@@ -133,8 +133,8 @@
 
           <!-- Photo Slot 01 -->
           <figure class="hero__media">
-            <div class="photo-frame photo-frame--hero">
-              <img src="./assets/images/photo-01.webp" alt="Monochrome architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img" width="1200" height="1500">
+            <div class="photo-frame photo-frame--hero" tabindex="0">
+              <img src="./assets/images/photo-01.webp?v=20261203f" alt="Architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img" width="1200" height="1500">
             </div>
           </figure>
         </div>
@@ -190,6 +190,19 @@
       </div>
     </section>
 
+    <!-- Interlude I: Offset Wide Plate -->
+    <section class="interlude" aria-label="Photography">
+      <div class="container">
+        <div class="grid-12">
+          <figure class="interlude__offset">
+            <div class="photo-frame photo-frame--cinema" tabindex="0">
+              <img src="./assets/images/photo-04.webp?v=20261203f" alt="Sunlit water ripples and underwater penguin silhouettes" class="photo-frame__img" width="1600" height="900" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Scene 3: Works -->
     <section id="works" class="chapter" aria-labelledby="works-heading">
       <div class="container">
@@ -204,7 +217,6 @@
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__title">動画配信システムの刷新調査・経理業務のAI自動化</span>
-                  <span class="work-item__year">2026</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
@@ -216,7 +228,6 @@
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__title">大手決済システムの管理画面開発・セキュリティ改修</span>
-                  <span class="work-item__year">2025–2026</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
@@ -227,12 +238,11 @@
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
-                  <span class="work-item__title">大学向け申請システムの段階刷新・保守</span>
-                  <span class="work-item__year">2022–2026</span>
+                  <span class="work-item__title">大学向け申請システムの刷新・派生システム開発</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
-                  <p class="work-item__desc">複数大学で運用されている申請システムで、古いPHPやフレームワーク、DBのバージョンアップをサービスを止めずに段階的に進めました。テストケースの自動生成や画面比較テスト、自動テスト整備、脆弱性対応から本番切り替えまで継続して担当しています。</p>
+                  <p class="work-item__desc">複数大学で運用されている申請システムの保守・段階刷新に加え、関連する派生システムの新規開発も手がけています。古いPHPやフレームワーク、DBのバージョンアップを止めずに進めつつ、テストの自動化や画面比較、脆弱性対応、本番切り替えまで継続して担当しています。</p>
                   <p class="work-item__stack">PHP &middot; Laravel &middot; CakePHP &middot; AWS &middot; MySQL &middot; Docker &middot; PHPUnit</p>
                 </div>
               </details>
@@ -240,7 +250,6 @@
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__title">家賃保証システムのAPI化・刷新支援</span>
-                  <span class="work-item__year">2026</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
@@ -252,7 +261,6 @@
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__title">共有サーバー環境での案件メールAI解析システム</span>
-                  <span class="work-item__year">2026</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
@@ -264,7 +272,6 @@
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__title">WordPress標準構成・予約決済・EC開発</span>
-                  <span class="work-item__year">2019–2026</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
@@ -283,14 +290,14 @@
       <div class="container">
         <div class="grid-12">
           <figure class="interlude__wide">
-            <div class="photo-frame photo-frame--wide">
-              <img src="./assets/images/photo-02.webp" alt="Monochrome geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img" width="1500" height="1000" loading="lazy">
+            <div class="photo-frame photo-frame--wide" tabindex="0">
+              <img src="./assets/images/photo-02.webp?v=20261203f" alt="Geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img" width="1500" height="1000" loading="lazy">
             </div>
           </figure>
 
           <figure class="interlude__tall">
-            <div class="photo-frame photo-frame--tall">
-              <img src="./assets/images/photo-03.webp" alt="Monochrome concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img" width="1050" height="1400" loading="lazy">
+            <div class="photo-frame photo-frame--tall" tabindex="0">
+              <img src="./assets/images/photo-03.webp?v=20261203f" alt="Concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img" width="1050" height="1400" loading="lazy">
             </div>
           </figure>
         </div>
@@ -381,6 +388,37 @@
         </div>
       </div>
     </section>
+
+    <!-- Photographic Spread -->
+    <section class="interlude interlude--spread" aria-label="Photography">
+      <div class="container">
+        <div class="grid-12">
+          <figure class="spread__a">
+            <div class="photo-frame photo-frame--portrait" tabindex="0">
+              <img src="./assets/images/photo-05.webp?v=20261203f" alt="Modern coastal pavilion under dramatic clouds and architectural eave" class="photo-frame__img" width="1200" height="1500" loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="spread__b">
+            <div class="photo-frame photo-frame--wide" tabindex="0">
+              <img src="./assets/images/photo-06.webp?v=20261203f" alt="Coastal cliff truss bridge overlooking quiet ocean horizon" class="photo-frame__img" width="1500" height="1000" loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="spread__c">
+            <div class="photo-frame photo-frame--cinema-soft" tabindex="0">
+              <img src="./assets/images/photo-07.webp?v=20261203f" alt="Terraced valley and mountain ridge beneath summer clouds" class="photo-frame__img" width="1600" height="1000" loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="spread__d">
+            <div class="photo-frame photo-frame--tall" tabindex="0">
+              <img src="./assets/images/photo-08.webp?v=20261203f" alt="Night alleyway illuminated by glowing paper lanterns in Tokyo" class="photo-frame__img" width="1050" height="1400" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Scene 6: Dark Closing Band (About, Contact & Footer) -->
@@ -392,9 +430,6 @@
           <p class="closing-about__name">Masahiro Goto</p>
           <p class="closing-about__text">
             東京を拠点に、2016年からWebエンジニアとして活動しています。フリーランス期間を経て、現在は正社員のかたわら副業で開発や技術相談を受けています。基本情報技術者。宣材やポートレート、街撮りなどの写真撮影も承っています。
-          </p>
-          <p class="closing-about__stance">
-            あとからトラブル対応に追われるのが苦手なので、最初に穴を塞いでテストや定型作業を仕組み化しておくのが好きです。
           </p>
         </div>
 
