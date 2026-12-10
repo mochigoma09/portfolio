@@ -65,7 +65,7 @@
     if (reduceMotionQuery.matches) {
       root.style.setProperty("--p", "0");
       frames.forEach(function (item) {
-        item.img.style.setProperty("--py", "0px");
+        if (item.frame) item.frame.style.setProperty("--py", "0px");
       });
       return;
     }
@@ -78,7 +78,7 @@
       var rect = item.frame.getBoundingClientRect();
       var center = rect.top + rect.height * 0.5;
       var rel = Math.max(-1, Math.min(1, (center - vh * 0.5) / (vh * 0.7)));
-      item.img.style.setProperty("--py", (rel * -22).toFixed(2) + "px");
+      item.frame.style.setProperty("--py", (rel * -22).toFixed(2) + "px");
     });
   }
 
@@ -131,6 +131,11 @@
       }
       if (reduceMotionQuery.matches && typeof developAllPhotos === "function") {
         developAllPhotos();
+      }
+      if (reduceMotionQuery.matches) {
+        teardownVideos();
+      } else {
+        setupVideos();
       }
       updateParallaxAndScroll();
       drawAmbientCanvas(performance.now());
@@ -225,6 +230,7 @@
     if (colorObserver) {
       colorObserver.unobserve(frame);
     }
+    onPhotoColored(frame);
   }
 
   function developAllPhotos() {
@@ -481,4 +487,196 @@
       link.addEventListener("click", closeDrawer);
     });
   }
+
+  /* ========================================================================
+     9. Cinemagraph plates — still first, loop video only when it is cheap
+     ======================================================================== */
+  var VIDEO_ASSET_VERSION = "20261210a";
+  var videoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame[data-video]"));
+  var videoStates = typeof WeakMap === "function" ? new WeakMap() : null;
+  var approachObserver = null;
+  var playObserver = null;
+
+  function connectionBlocksVideo() {
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    if (conn.saveData === true) return true;
+    var type = conn.effectiveType;
+    return type === "slow-2g" || type === "2g";
+  }
+
+  function videosAllowed() {
+    return videoFrames.length > 0 &&
+      !reduceMotionQuery.matches &&
+      !connectionBlocksVideo() &&
+      videoStates !== null &&
+      "IntersectionObserver" in window;
+  }
+
+  function getVideoState(frame) {
+    if (!videoStates) return null;
+    var st = videoStates.get(frame);
+    if (!st) {
+      st = { mounted: false, inView: false, canPlay: false };
+      videoStates.set(frame, st);
+    }
+    return st;
+  }
+
+  function onPhotoColored(frame) {
+    revealVideoIfReady(frame);
+  }
+
+  function revealVideoIfReady(frame) {
+    var st = getVideoState(frame);
+    if (!st || !st.canPlay) return;
+    if (!frame.classList.contains("is-colored")) return;
+    frame.classList.add("is-video-ready");
+  }
+
+  function dropVideo(frame) {
+    var st = getVideoState(frame);
+    if (st && st.dropping) return;
+    if (st) st.dropping = true;
+    var video = frame.querySelector(".photo-frame__video");
+    if (video) {
+      video.pause();
+      Array.prototype.forEach.call(video.querySelectorAll("source"), function (source) {
+        source.removeAttribute("src");
+        if (source.parentNode) source.parentNode.removeChild(source);
+      });
+      video.removeAttribute("src");
+      video.load();
+      if (video.parentNode) video.parentNode.removeChild(video);
+    }
+    frame.classList.remove("is-video-ready");
+    if (st) {
+      st.mounted = false;
+      st.canPlay = false;
+      st.inView = false;
+      st.dropping = false;
+    }
+  }
+
+  function syncVideoPlayback(frame) {
+    var video = frame.querySelector(".photo-frame__video");
+    var st = getVideoState(frame);
+    if (!video || !st) return;
+    if (document.hidden || !st.inView) {
+      video.pause();
+      return;
+    }
+    var pending = video.play();
+    if (pending && typeof pending.catch === "function") {
+      pending.catch(function () {});
+    }
+  }
+
+  function mountVideo(frame) {
+    var st = getVideoState(frame);
+    if (!st || st.mounted || !videosAllowed()) return;
+    var id = frame.getAttribute("data-video") || "";
+    if (!/^[a-z0-9-]+$/.test(id)) return;
+    st.mounted = true;
+
+    var video = document.createElement("video");
+    video.className = "photo-frame__video";
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = false;
+    video.controls = false;
+    video.preload = "metadata";
+    video.tabIndex = -1;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("loop", "");
+    video.setAttribute("disablepictureinpicture", "");
+    video.setAttribute("disableremoteplayback", "");
+    video.setAttribute("aria-hidden", "true");
+    if ("disablePictureInPicture" in video) video.disablePictureInPicture = true;
+
+    var base = "./assets/videos/" + id;
+    var query = "?v=" + VIDEO_ASSET_VERSION;
+    var webm = document.createElement("source");
+    webm.type = "video/webm";
+    webm.src = base + ".webm" + query;
+    var mp4 = document.createElement("source");
+    mp4.type = "video/mp4";
+    mp4.src = base + ".mp4" + query;
+    video.appendChild(webm);
+    video.appendChild(mp4);
+
+    video.addEventListener("loadeddata", function () {
+      st.canPlay = true;
+      revealVideoIfReady(frame);
+      syncVideoPlayback(frame);
+    });
+    video.addEventListener("error", function () {
+      dropVideo(frame);
+    });
+
+    var plate = frame.querySelector(".photo-frame__plate") || frame;
+    plate.appendChild(video);
+    video.load();
+  }
+
+  function teardownVideos() {
+    if (approachObserver) {
+      approachObserver.disconnect();
+      approachObserver = null;
+    }
+    if (playObserver) {
+      playObserver.disconnect();
+      playObserver = null;
+    }
+    videoFrames.forEach(dropVideo);
+  }
+
+  function setupVideos() {
+    if (!videosAllowed() || approachObserver) return;
+
+    approachObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          mountVideo(entry.target);
+          approachObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0 }
+    );
+
+    playObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var st = getVideoState(entry.target);
+          if (st) st.inView = entry.isIntersecting;
+          syncVideoPlayback(entry.target);
+        });
+      },
+      { rootMargin: "0px", threshold: 0 }
+    );
+
+    videoFrames.forEach(function (frame) {
+      approachObserver.observe(frame);
+      playObserver.observe(frame);
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    videoFrames.forEach(syncVideoPlayback);
+  });
+
+  var net = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (net && typeof net.addEventListener === "function") {
+    net.addEventListener("change", function () {
+      if (!videosAllowed()) teardownVideos();
+      else setupVideos();
+    });
+  }
+
+  setupVideos();
 })();
