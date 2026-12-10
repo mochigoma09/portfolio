@@ -1,5 +1,5 @@
 /**
- * Masahiro Goto — Kinetic Monograph Runtime (v5)
+ * Masahiro Goto — Kinetic Monograph Runtime (v6 Optimized)
  * Zero Dependencies / Strict CSP Compliant (script-src 'self')
  */
 (function () {
@@ -8,45 +8,57 @@
   var root = document.documentElement;
   var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Progressive enhancement flag */
+  /* Fallback if boot.js was not executed before main.js */
   root.classList.add("js-ready");
 
   /* ========================================================================
-     1. Living Architectural Light Field (Canvas2D) + Scroll Progress & Parallax
+     1. Event-Driven Ambient Light Canvas + Zero-Thrashing Scroll & Parallax
      ======================================================================== */
   var canvas = document.getElementById("ambient-canvas");
   var ctx = canvas ? canvas.getContext("2d") : null;
-  var photoImgs = Array.prototype.slice.call(document.querySelectorAll(".photo-frame__img"));
-  var frames = photoImgs.map(function (img) {
-    return { img: img, frame: img.closest(".photo-frame") };
+  var progressEl = document.querySelector(".scroll-progress");
+
+  var photoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame"));
+  var supportsIO = "IntersectionObserver" in window;
+  var frames = photoFrames.map(function (frame) {
+    return {
+      frame: frame,
+      isNear: !supportsIO,
+      lastPy: "",
+      nextPy: ""
+    };
   });
 
+  var cachedVh = window.innerHeight || 800;
+  var cachedScrollable = Math.max(0, root.scrollHeight - cachedVh);
   var scrollP = 0;
+  var lastProgressP = "";
+  var drawnScrollP = -1;
   var mouseX = 0.65;
   var mouseY = 0.28;
   var targetX = 0.65;
   var targetY = 0.28;
-  var animStart = performance.now();
   var rafId = 0;
+  var lastDrawTime = 0;
+  var AMBIENT_FRAME_MS = 32; /* ~30fps cap while active, 0fps when idle */
 
-  function drawAmbientCanvas(now) {
+  function refreshViewportMetrics() {
+    cachedVh = window.innerHeight || 800;
+    cachedScrollable = Math.max(0, root.scrollHeight - cachedVh);
+  }
+
+  function drawAmbientCanvas() {
     if (!ctx || !canvas) return;
     var w = canvas.width;
     var h = canvas.height;
-    var t = reduceMotionQuery.matches ? 0 : (now - animStart) * 0.00028;
-
-    /* Smooth pointer damping */
-    mouseX += (targetX - mouseX) * 0.05;
-    mouseY += (targetY - mouseY) * 0.05;
 
     /* Base canvas rests strictly within -5 luminance of --surface-white (#f9f9f7) */
     ctx.fillStyle = "rgb(244, 244, 242)";
     ctx.fillRect(0, 0, w, h);
 
     if (!reduceMotionQuery.matches) {
-      /* Moving architectural daylight aperture (+5 to -5 luminance range vs --surface-white) */
-      var gx1 = w * (0.15 + 0.7 * scrollP + Math.sin(t) * 0.05 + (mouseX - 0.5) * 0.14);
-      var gy1 = h * (0.18 + 0.64 * scrollP + Math.cos(t * 0.8) * 0.05 + (mouseY - 0.5) * 0.12);
+      var gx1 = w * (0.15 + 0.7 * scrollP + (mouseX - 0.5) * 0.14);
+      var gy1 = h * (0.18 + 0.64 * scrollP + (mouseY - 0.5) * 0.12);
       var r1 = Math.max(w, h) * 0.72;
 
       var grad1 = ctx.createRadialGradient(gx1, gy1, 0, gx1, gy1, r1);
@@ -56,60 +68,163 @@
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, w, h);
     }
+
+    drawnScrollP = scrollP;
+  }
+
+  function tickAmbient(now) {
+    rafId = 0;
+    if (reduceMotionQuery.matches || document.hidden || !ctx) return;
+
+    if (now - lastDrawTime < AMBIENT_FRAME_MS) {
+      rafId = window.requestAnimationFrame(tickAmbient);
+      return;
+    }
+    lastDrawTime = now;
+
+    var dx = targetX - mouseX;
+    var dy = targetY - mouseY;
+    var ds = Math.abs(scrollP - drawnScrollP);
+
+    if (Math.abs(dx) < 0.0012 && Math.abs(dy) < 0.0012 && ds < 0.001) {
+      mouseX = targetX;
+      mouseY = targetY;
+      drawAmbientCanvas();
+      /* Settled: sleep completely until next input event */
+      return;
+    }
+
+    mouseX += dx * 0.14;
+    mouseY += dy * 0.14;
+    drawAmbientCanvas();
+    rafId = window.requestAnimationFrame(tickAmbient);
+  }
+
+  function wakeAmbient() {
+    if (!ctx || reduceMotionQuery.matches || document.hidden || rafId) return;
+    rafId = window.requestAnimationFrame(tickAmbient);
   }
 
   function updateParallaxAndScroll() {
-    var scrollable = root.scrollHeight - window.innerHeight;
-    scrollP = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    scrollP = cachedScrollable > 0
+      ? Math.min(1, Math.max(0, window.scrollY / cachedScrollable))
+      : 0;
 
     if (reduceMotionQuery.matches) {
-      root.style.setProperty("--p", "0");
+      if (progressEl && lastProgressP !== "0") {
+        lastProgressP = "0";
+        progressEl.style.setProperty("--p", "0");
+      }
       frames.forEach(function (item) {
-        if (item.frame) item.frame.style.setProperty("--py", "0px");
+        if (item.lastPy !== "0px") {
+          item.lastPy = "0px";
+          item.frame.style.setProperty("--py", "0px");
+        }
       });
       return;
     }
 
-    root.style.setProperty("--p", scrollP.toFixed(4));
+    var pStr = scrollP.toFixed(4);
+    if (progressEl && pStr !== lastProgressP) {
+      lastProgressP = pStr;
+      progressEl.style.setProperty("--p", pStr);
+    }
 
-    var vh = window.innerHeight || 800;
-    frames.forEach(function (item) {
-      if (!item.frame) return;
+    /* Batch all DOM reads before writes to prevent layout thrashing */
+    var vh = cachedVh;
+    var i;
+    var item;
+    for (i = 0; i < frames.length; i++) {
+      item = frames[i];
+      if (!item.isNear) continue;
       var rect = item.frame.getBoundingClientRect();
       var center = rect.top + rect.height * 0.5;
       var rel = Math.max(-1, Math.min(1, (center - vh * 0.5) / (vh * 0.7)));
-      item.frame.style.setProperty("--py", (rel * -22).toFixed(2) + "px");
-    });
-  }
+      var maxShift = Math.min(22, rect.height * 0.042);
+      item.nextPy = (rel * -maxShift).toFixed(2) + "px";
+    }
 
-  function tick(now) {
-    drawAmbientCanvas(now);
-    if (!reduceMotionQuery.matches) {
-      rafId = window.requestAnimationFrame(tick);
+    for (i = 0; i < frames.length; i++) {
+      item = frames[i];
+      if (!item.isNear) continue;
+      if (item.nextPy !== item.lastPy) {
+        item.lastPy = item.nextPy;
+        item.frame.style.setProperty("--py", item.nextPy);
+      }
     }
   }
 
-  updateParallaxAndScroll();
-  drawAmbientCanvas(performance.now());
-  if (!reduceMotionQuery.matches) {
-    rafId = window.requestAnimationFrame(tick);
+  if (supportsIO && frames.length > 0) {
+    var parallaxObserver = new IntersectionObserver(
+      function (entries) {
+        var needsUpdate = false;
+        entries.forEach(function (entry) {
+          for (var i = 0; i < frames.length; i++) {
+            if (frames[i].frame === entry.target) {
+              frames[i].isNear = entry.isIntersecting;
+              entry.target.classList.toggle("is-near", entry.isIntersecting);
+              if (entry.isIntersecting) needsUpdate = true;
+              break;
+            }
+          }
+        });
+        if (needsUpdate) {
+          updateParallaxAndScroll();
+        }
+      },
+      { rootMargin: "320px 0px", threshold: 0 }
+    );
+    frames.forEach(function (item) {
+      parallaxObserver.observe(item.frame);
+    });
+  } else {
+    frames.forEach(function (item) {
+      item.frame.classList.add("is-near");
+    });
   }
 
+  if ("ResizeObserver" in window && document.body) {
+    var bodyResizeObserver = new ResizeObserver(function () {
+      refreshViewportMetrics();
+      updateParallaxAndScroll();
+    });
+    bodyResizeObserver.observe(document.body);
+  }
+
+  updateParallaxAndScroll();
+  drawAmbientCanvas();
+
   var scrollTicking = false;
-  function onScrollOrResize() {
+  var resizeHeaderTimer = 0;
+
+  function onScroll() {
+    invalidateActionRects();
     if (!scrollTicking) {
       scrollTicking = true;
       window.requestAnimationFrame(function () {
         scrollTicking = false;
         updateParallaxAndScroll();
-        revealVisibleItems();
-        updateHeaderTheme();
+        if (!supportsIO) {
+          revealVisibleItems();
+          updateHeaderThemeFallback();
+        }
+        wakeAmbient();
       });
     }
   }
 
-  window.addEventListener("scroll", onScrollOrResize, { passive: true });
-  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  function onResize() {
+    refreshViewportMetrics();
+    invalidateActionRects();
+    onScroll();
+    if (supportsIO) {
+      if (resizeHeaderTimer) window.clearTimeout(resizeHeaderTimer);
+      resizeHeaderTimer = window.setTimeout(setupHeaderObserver, 150);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
 
   window.addEventListener(
     "pointermove",
@@ -117,6 +232,7 @@
       if (reduceMotionQuery.matches) return;
       targetX = Math.max(0, Math.min(1, e.clientX / (window.innerWidth || 1)));
       targetY = Math.max(0, Math.min(1, e.clientY / (window.innerHeight || 1)));
+      wakeAmbient();
     },
     { passive: true }
   );
@@ -126,19 +242,21 @@
       if (reduceMotionQuery.matches && rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
-      } else if (!reduceMotionQuery.matches && !rafId) {
-        rafId = window.requestAnimationFrame(tick);
       }
       if (reduceMotionQuery.matches && typeof developAllPhotos === "function") {
         developAllPhotos();
       }
       if (reduceMotionQuery.matches) {
+        revealTargets.forEach(function (el) {
+          markInView(el, true);
+        });
         teardownVideos();
       } else {
         setupVideos();
+        wakeAmbient();
       }
       updateParallaxAndScroll();
-      drawAmbientCanvas(performance.now());
+      drawAmbientCanvas();
     });
   }
 
@@ -149,23 +267,51 @@
     document.querySelectorAll('.line-mask, [data-reveal="fade"], .photo-frame, .rule-line')
   );
 
+  function markInView(el, immediate) {
+    if (!el) return;
+    if (!el.classList.contains("is-inview")) {
+      el.classList.add("is-inview");
+    }
+    if (!el.classList.contains("photo-frame") || el.classList.contains("is-revealed")) {
+      return;
+    }
+    if (immediate || reduceMotionQuery.matches) {
+      el.classList.add("is-revealed");
+      return;
+    }
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      el.removeEventListener("transitionend", onEnd);
+      el.classList.add("is-revealed");
+    };
+    var onEnd = function (e) {
+      if (e.target === el && e.propertyName === "clip-path") {
+        finish();
+      }
+    };
+    el.addEventListener("transitionend", onEnd);
+    window.setTimeout(finish, 1100);
+  }
+
   function revealVisibleItems() {
-    var vh = window.innerHeight || 800;
+    var vh = cachedVh;
     revealTargets.forEach(function (el) {
       if (el.classList.contains("is-inview")) return;
       var rect = el.getBoundingClientRect();
       if (rect.top < vh * 0.96) {
-        el.classList.add("is-inview");
+        markInView(el, false);
       }
     });
   }
 
-  if ("IntersectionObserver" in window && !reduceMotionQuery.matches) {
+  if (supportsIO && !reduceMotionQuery.matches) {
     var revealObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-inview");
+            markInView(entry.target, false);
             revealObserver.unobserve(entry.target);
           }
         });
@@ -175,8 +321,8 @@
 
     revealTargets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < (window.innerHeight || 800) * 0.92 && !el.closest(".hero")) {
-        el.classList.add("is-inview");
+      if (rect.top < cachedVh * 0.92 && !el.closest(".hero")) {
+        markInView(el, false);
       } else if (!el.closest(".hero")) {
         revealObserver.observe(el);
       }
@@ -186,20 +332,19 @@
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () {
         document.querySelectorAll(".hero .line-mask, .hero [data-reveal='fade'], .hero .photo-frame").forEach(function (el) {
-          el.classList.add("is-inview");
+          markInView(el, false);
         });
       });
     });
   } else {
     revealTargets.forEach(function (el) {
-      el.classList.add("is-inview");
+      markInView(el, true);
     });
   }
 
   /* ========================================================================
      2B. Monochrome-to-Color Film Development (First View & Focus/Hover)
      ======================================================================== */
-  var photoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame"));
   var colorStates = typeof WeakMap === "function" ? new WeakMap() : null;
   var colorObserver = null;
 
@@ -250,7 +395,7 @@
       frame.addEventListener("pointerdown", triggerNow, { passive: true });
     });
 
-    if (reduceMotionQuery.matches || !("IntersectionObserver" in window)) {
+    if (reduceMotionQuery.matches || !supportsIO) {
       developAllPhotos();
     } else {
       colorObserver = new IntersectionObserver(
@@ -286,27 +431,45 @@
   }
 
   /* ========================================================================
-     3. Live Tokyo (JST) Clock in Hero
+     3. Live Tokyo (JST) Clock in Hero (aligned to minute boundary)
      ======================================================================== */
   var clockEl = document.getElementById("jst-clock");
-  function updateJstClock() {
-    if (!clockEl) return;
+  var jstFormatter = null;
+  if (clockEl) {
     try {
-      var now = new Date();
-      var fmt = new Intl.DateTimeFormat("ja-JP", {
+      jstFormatter = new Intl.DateTimeFormat("ja-JP", {
         timeZone: "Asia/Tokyo",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
-      }).format(now);
-      clockEl.textContent = fmt + " JST";
+      });
     } catch (e) {
+      jstFormatter = null;
+    }
+  }
+
+  function updateJstClock() {
+    if (!clockEl) return;
+    if (jstFormatter) {
+      clockEl.textContent = jstFormatter.format(new Date()) + " JST";
+    } else {
       clockEl.textContent = "JST";
     }
   }
+
+  function scheduleNextClockTick() {
+    if (!clockEl || !jstFormatter) return;
+    var now = new Date();
+    var msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    window.setTimeout(function () {
+      updateJstClock();
+      scheduleNextClockTick();
+    }, Math.max(1000, msToNextMinute));
+  }
+
   if (clockEl) {
     updateJstClock();
-    window.setInterval(updateJstClock, 15000);
+    scheduleNextClockTick();
   }
 
   /* ========================================================================
@@ -350,6 +513,7 @@
       activeAnim.onfinish = function () {
         isExpanding = false;
         activeAnim = null;
+        refreshViewportMetrics();
       };
       activeAnim.oncancel = function () {
         isExpanding = false;
@@ -374,6 +538,7 @@
         details.open = false;
         isClosing = false;
         activeAnim = null;
+        refreshViewportMetrics();
       };
       activeAnim.oncancel = function () {
         isClosing = false;
@@ -382,20 +547,62 @@
   });
 
   /* ========================================================================
-     6. Magnetic Subtle Pointer Follow on Primary Text Actions
+     6. Magnetic Subtle Pointer Follow on Primary Text Actions (Cached Rect)
      ======================================================================== */
+  var actionStates = [];
+  function invalidateActionRects() {
+    for (var i = 0; i < actionStates.length; i++) {
+      actionStates[i].rect = null;
+    }
+  }
+
   if (window.matchMedia("(hover: hover)").matches) {
     var actions = Array.prototype.slice.call(document.querySelectorAll(".text-action"));
     actions.forEach(function (el) {
-      el.addEventListener("pointermove", function (e) {
-        if (reduceMotionQuery.matches) return;
-        var rect = el.getBoundingClientRect();
-        var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-        var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
-        el.style.setProperty("--mx", dx.toFixed(2) + "px");
-        el.style.setProperty("--my", dy.toFixed(2) + "px");
-      });
+      var st = {
+        el: el,
+        rect: null,
+        raf: 0,
+        clientX: 0,
+        clientY: 0
+      };
+      actionStates.push(st);
+
+      el.addEventListener(
+        "pointerenter",
+        function () {
+          if (reduceMotionQuery.matches) return;
+          st.rect = el.getBoundingClientRect();
+        },
+        { passive: true }
+      );
+
+      el.addEventListener(
+        "pointermove",
+        function (e) {
+          if (reduceMotionQuery.matches) return;
+          st.clientX = e.clientX;
+          st.clientY = e.clientY;
+          if (st.raf) return;
+          st.raf = window.requestAnimationFrame(function () {
+            st.raf = 0;
+            if (!st.rect) st.rect = el.getBoundingClientRect();
+            if (!st.rect || !st.rect.width || !st.rect.height) return;
+            var dx = ((st.clientX - st.rect.left) / st.rect.width - 0.5) * 6;
+            var dy = ((st.clientY - st.rect.top) / st.rect.height - 0.5) * 4;
+            el.style.setProperty("--mx", dx.toFixed(2) + "px");
+            el.style.setProperty("--my", dy.toFixed(2) + "px");
+          });
+        },
+        { passive: true }
+      );
+
       el.addEventListener("pointerleave", function () {
+        if (st.raf) {
+          window.cancelAnimationFrame(st.raf);
+          st.raf = 0;
+        }
+        st.rect = null;
         el.style.setProperty("--mx", "0px");
         el.style.setProperty("--my", "0px");
       });
@@ -407,21 +614,54 @@
      ======================================================================== */
   var header = document.querySelector(".site-header");
   var closingBand = document.querySelector(".closing-band");
+  var headerObserver = null;
 
-  function updateHeaderTheme() {
-    if (!header || !closingBand) return;
-    var hdrRect = header.getBoundingClientRect();
-    var closeRect = closingBand.getBoundingClientRect();
-    if (closeRect.top <= hdrRect.bottom + 24) {
-      header.setAttribute("data-theme", "dark");
-    } else {
+  function applyHeaderTheme(isDark) {
+    if (!header) return;
+    if (isDark) {
+      if (header.getAttribute("data-theme") !== "dark") {
+        header.setAttribute("data-theme", "dark");
+      }
+    } else if (header.hasAttribute("data-theme")) {
       header.removeAttribute("data-theme");
     }
   }
-  updateHeaderTheme();
+
+  function updateHeaderThemeFallback() {
+    if (!header || !closingBand) return;
+    var hdrRect = header.getBoundingClientRect();
+    var closeRect = closingBand.getBoundingClientRect();
+    applyHeaderTheme(closeRect.top <= hdrRect.bottom + 24);
+  }
+
+  function setupHeaderObserver() {
+    if (!header || !closingBand || !supportsIO) return;
+    if (headerObserver) {
+      headerObserver.disconnect();
+      headerObserver = null;
+    }
+    var topZone = Math.round((header.offsetHeight || 68) + 24);
+    var bottomMargin = Math.max(0, cachedVh - topZone);
+    headerObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          applyHeaderTheme(entry.isIntersecting);
+        });
+      },
+      { rootMargin: "0px 0px -" + bottomMargin + "px 0px", threshold: 0 }
+    );
+    headerObserver.observe(closingBand);
+  }
+
+  if (supportsIO) {
+    setupHeaderObserver();
+    updateHeaderThemeFallback();
+  } else {
+    updateHeaderThemeFallback();
+  }
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav__link[href^="#"]'));
-  if (navLinks.length > 0 && "IntersectionObserver" in window) {
+  if (navLinks.length > 0 && supportsIO) {
     var sections = navLinks
       .map(function (link) {
         return document.getElementById(link.getAttribute("href").slice(1));
@@ -489,9 +729,9 @@
   }
 
   /* ========================================================================
-     9. Cinemagraph plates — still first, loop video only when it is cheap
+     9. Cinemagraph plates — H.264 first, lazy-mounted, Safari/iOS safe
      ======================================================================== */
-  var VIDEO_ASSET_VERSION = "20261210a";
+  var VIDEO_ASSET_VERSION = "20261210c";
   var videoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame[data-video]"));
   var videoStates = typeof WeakMap === "function" ? new WeakMap() : null;
   var approachObserver = null;
@@ -510,14 +750,14 @@
       !reduceMotionQuery.matches &&
       !connectionBlocksVideo() &&
       videoStates !== null &&
-      "IntersectionObserver" in window;
+      supportsIO;
   }
 
   function getVideoState(frame) {
     if (!videoStates) return null;
     var st = videoStates.get(frame);
     if (!st) {
-      st = { mounted: false, inView: false, canPlay: false };
+      st = { mounted: false, inView: false, canPlay: false, dropping: false };
       videoStates.set(frame, st);
     }
     return st;
@@ -587,7 +827,7 @@
     video.playsInline = true;
     video.autoplay = false;
     video.controls = false;
-    video.preload = "metadata";
+    video.preload = "auto";
     video.tabIndex = -1;
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
@@ -598,20 +838,26 @@
     video.setAttribute("aria-hidden", "true");
     if ("disablePictureInPicture" in video) video.disablePictureInPicture = true;
 
+    /* Prefer H.264 MP4 first for hardware decoding across Intel/Apple/iOS */
     var base = "./assets/videos/" + id;
     var query = "?v=" + VIDEO_ASSET_VERSION;
-    var webm = document.createElement("source");
-    webm.type = "video/webm";
-    webm.src = base + ".webm" + query;
     var mp4 = document.createElement("source");
     mp4.type = "video/mp4";
     mp4.src = base + ".mp4" + query;
-    video.appendChild(webm);
+    var webm = document.createElement("source");
+    webm.type = "video/webm";
+    webm.src = base + ".webm" + query;
     video.appendChild(mp4);
+    video.appendChild(webm);
 
-    video.addEventListener("loadeddata", function () {
+    var markPlayable = function () {
       st.canPlay = true;
       revealVideoIfReady(frame);
+    };
+
+    video.addEventListener("playing", markPlayable);
+    video.addEventListener("canplay", function () {
+      markPlayable();
       syncVideoPlayback(frame);
     });
     video.addEventListener("error", function () {
@@ -621,6 +867,7 @@
     var plate = frame.querySelector(".photo-frame__plate") || frame;
     plate.appendChild(video);
     video.load();
+    syncVideoPlayback(frame);
   }
 
   function teardownVideos() {
@@ -667,6 +914,12 @@
   }
 
   document.addEventListener("visibilitychange", function () {
+    if (document.hidden && rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (!document.hidden) {
+      wakeAmbient();
+    }
     videoFrames.forEach(syncVideoPlayback);
   });
 

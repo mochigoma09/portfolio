@@ -1,3 +1,4 @@
+AddType image/webp .webp
 AddType video/webm .webm
 AddType video/mp4 .mp4
 
@@ -14,7 +15,11 @@ AddType video/mp4 .mp4
     Header always set X-Robots-Tag "noindex, nofollow"
   </Files>
 
-  <FilesMatch "\.(webm|mp4)$">
+  <FilesMatch "\.(webp|svg|webm|mp4|css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json image/svg+xml
 </IfModule>

@@ -99,11 +99,10 @@ body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background-image: url("../images/grain.svg");
+  background-image: url("../images/grain.webp?v=20261210c");
   background-repeat: repeat;
-  background-size: 240px 240px;
-  opacity: 0.032;
-  mix-blend-mode: multiply;
+  background-size: 256px 256px;
+  opacity: 0.036;
 }
 
 .site-header,
@@ -225,15 +224,13 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid rgba(17, 18, 20, 0.08);
   transition: background-color 0.32s var(--ease-expo), color 0.32s var(--ease-expo), border-color 0.32s var(--ease-expo);
 }
 
 .site-header[data-theme="dark"] {
-  background-color: rgba(17, 18, 20, 0.96);
+  background-color: rgba(17, 18, 20, 0.97);
   border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
@@ -244,7 +241,7 @@ a {
   bottom: -1px;
   height: 1px;
   background-color: var(--ink-primary);
-  transform: scaleX(var(--p));
+  transform: scaleX(var(--p, 0));
   transform-origin: left center;
   pointer-events: none;
   transition: background-color 0.32s var(--ease-expo);
@@ -635,12 +632,19 @@ html.js-ready .photo-frame {
 }
 
 html.js-ready .photo-frame--hero {
-  clip-path: inset(100% 0 0 0);
+  opacity: 1;
+  clip-path: inset(16% 0 0 0);
 }
 
 html.js-ready .photo-frame.is-inview {
   clip-path: inset(0% 0 0% 0);
   opacity: 1;
+}
+
+html.js-ready .photo-frame.is-revealed {
+  clip-path: none;
+  opacity: 1;
+  transition: none;
 }
 
 .photo-frame--hero,
@@ -664,83 +668,64 @@ html.js-ready .photo-frame.is-inview {
   aspect-ratio: 16 / 10;
 }
 
+/* Two-layer plate: outer translates cleanly on scroll without transition; inner handles hover scale & filter. */
+.photo-frame__plate {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+
+.photo-frame.is-near .photo-frame__plate {
+  will-change: transform;
+}
+
 .photo-frame__img,
 .photo-frame__video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.09);
+}
+
+.photo-frame__img {
   filter: grayscale(1) contrast(1.06);
-  transform: translate3d(0, var(--py, 0px), 0) scale(1.08);
   transition:
     transform 0.85s var(--ease-expo),
     filter 1.85s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: transform;
 }
 
 .photo-frame__video {
-  position: absolute;
-  inset: 0;
   z-index: 1;
   opacity: 0;
+  filter: none;
   pointer-events: none;
   background: transparent;
   transition:
     transform 0.85s var(--ease-expo),
-    filter 1.85s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.9s ease;
+    opacity 1.35s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .photo-frame.is-video-ready .photo-frame__video {
   opacity: 1;
 }
 
-/* One moving plate so the still and the loop share a single parallax transform. */
-.photo-frame[data-video] .photo-frame__plate {
-  position: absolute;
-  inset: 0;
-  transform: translate3d(0, var(--py, 0px), 0) scale(1.08);
-  transition: transform 0.85s var(--ease-expo);
-  will-change: transform;
-}
-
-.photo-frame[data-video] .photo-frame__img,
-.photo-frame[data-video] .photo-frame__video {
-  position: absolute;
-  inset: 0;
-  transform: none;
-  will-change: auto;
-}
-
-.photo-frame[data-video] .photo-frame__video {
-  transition:
-    filter 1.85s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.9s ease;
-}
-
 .photo-frame.is-colored .photo-frame__img,
-.photo-frame.is-colored .photo-frame__video,
 .photo-frame:focus-visible .photo-frame__img,
-.photo-frame:focus-visible .photo-frame__video,
-.photo-frame:focus-within .photo-frame__img,
-.photo-frame:focus-within .photo-frame__video {
-  filter: grayscale(0) contrast(1);
+.photo-frame:focus-within .photo-frame__img {
+  filter: none;
 }
 
 @media (hover: hover) {
-  .photo-frame:hover .photo-frame__img,
+  .photo-frame:hover .photo-frame__img {
+    filter: none;
+    transform: scale(1.12);
+  }
+
   .photo-frame:hover .photo-frame__video {
-    filter: grayscale(0) contrast(1);
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.115);
-  }
-
-  .photo-frame[data-video]:hover .photo-frame__plate {
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.115);
-  }
-
-  .photo-frame[data-video]:hover .photo-frame__img,
-  .photo-frame[data-video]:hover .photo-frame__video {
-    transform: none;
+    transform: scale(1.12);
   }
 }
 
@@ -1418,6 +1403,7 @@ html.js-ready .photo-frame.is-inview {
   }
 
   .photo-frame,
+  .photo-frame__plate,
   .photo-frame__img,
   .line-inner,
   [data-reveal="fade"],
@@ -1435,11 +1421,6 @@ html.js-ready .photo-frame.is-inview {
 
   .photo-frame__video {
     display: none !important;
-  }
-
-  .photo-frame__plate {
-    transform: none !important;
-    transition: none !important;
   }
 
   *,

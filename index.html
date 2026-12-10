@@ -9,8 +9,10 @@
   <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/ を新ドメインへ差し替え -->
   <link rel="canonical" href="https://gomagomanomori.f5.si/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261210b">
-  <script src="./assets/js/main.js?v=20261210b" defer></script>
+  <script src="./assets/js/boot.js?v=20261210c"></script>
+  <link rel="preload" as="image" href="./assets/images/photo-01.webp?v=20261210c" imagesrcset="./assets/images/photo-01-800.webp?v=20261210c 800w, ./assets/images/photo-01.webp?v=20261210c 1200w" imagesizes="(max-width: 900px) 92vw, 38vw" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261210c">
+  <script src="./assets/js/main.js?v=20261210c" defer></script>
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
@@ -134,7 +136,9 @@
           <!-- Photo Slot 01 -->
           <figure class="hero__media">
             <div class="photo-frame photo-frame--hero" tabindex="0">
-              <img src="./assets/images/photo-01.webp?v=20261203f" alt="Architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img" width="1200" height="1500">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-01.webp?v=20261210c" srcset="./assets/images/photo-01-800.webp?v=20261210c 800w, ./assets/images/photo-01.webp?v=20261210c 1200w" sizes="(max-width: 900px) 92vw, 38vw" alt="Architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img" width="1200" height="1500" fetchpriority="high" decoding="async">
+              </div>
             </div>
           </figure>
         </div>
@@ -197,7 +201,7 @@
           <figure class="interlude__offset">
             <div class="photo-frame photo-frame--cinema" data-video="photo-04" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-04.webp?v=20261203f" alt="Sunlit water ripples and underwater penguin silhouettes" class="photo-frame__img" width="1600" height="900" loading="lazy">
+                <img src="./assets/images/photo-04.webp?v=20261210c" srcset="./assets/images/photo-04-800.webp?v=20261210c 800w, ./assets/images/photo-04-1200.webp?v=20261210c 1200w, ./assets/images/photo-04.webp?v=20261210c 1600w" sizes="(max-width: 900px) 92vw, 70vw" alt="Sunlit water ripples and underwater penguin silhouettes" class="photo-frame__img" width="1600" height="900" loading="lazy" decoding="async">
               </div>
             </div>
           </figure>
@@ -293,13 +297,17 @@
         <div class="grid-12">
           <figure class="interlude__wide">
             <div class="photo-frame photo-frame--wide" tabindex="0">
-              <img src="./assets/images/photo-02.webp?v=20261203f" alt="Geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img" width="1500" height="1000" loading="lazy">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-02.webp?v=20261210c" srcset="./assets/images/photo-02-800.webp?v=20261210c 800w, ./assets/images/photo-02-1200.webp?v=20261210c 1200w, ./assets/images/photo-02.webp?v=20261210c 1500w" sizes="(max-width: 900px) 92vw, 54vw" alt="Geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img" width="1500" height="1000" loading="lazy" decoding="async">
+              </div>
             </div>
           </figure>
 
           <figure class="interlude__tall">
             <div class="photo-frame photo-frame--tall" tabindex="0">
-              <img src="./assets/images/photo-03.webp?v=20261203f" alt="Concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img" width="1050" height="1400" loading="lazy">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-03.webp?v=20261210c" srcset="./assets/images/photo-03-800.webp?v=20261210c 800w, ./assets/images/photo-03.webp?v=20261210c 1050w" sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 31vw" alt="Concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img" width="1050" height="1400" loading="lazy" decoding="async">
+              </div>
             </div>
           </figure>
         </div>
@@ -397,26 +405,32 @@
         <div class="grid-12">
           <figure class="spread__a">
             <div class="photo-frame photo-frame--portrait" tabindex="0">
-              <img src="./assets/images/photo-05.webp?v=20261203f" alt="Modern coastal pavilion under dramatic clouds and architectural eave" class="photo-frame__img" width="1200" height="1500" loading="lazy">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-05.webp?v=20261210c" srcset="./assets/images/photo-05-800.webp?v=20261210c 800w, ./assets/images/photo-05.webp?v=20261210c 1200w" sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 38vw" alt="Modern coastal pavilion under dramatic clouds and architectural eave" class="photo-frame__img" width="1200" height="1500" loading="lazy" decoding="async">
+              </div>
             </div>
           </figure>
 
           <figure class="spread__b">
             <div class="photo-frame photo-frame--wide" tabindex="0">
-              <img src="./assets/images/photo-06.webp?v=20261203f" alt="Coastal cliff truss bridge overlooking quiet ocean horizon" class="photo-frame__img" width="1500" height="1000" loading="lazy">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-06.webp?v=20261210c" srcset="./assets/images/photo-06-800.webp?v=20261210c 800w, ./assets/images/photo-06-1200.webp?v=20261210c 1200w, ./assets/images/photo-06.webp?v=20261210c 1500w" sizes="(max-width: 900px) 92vw, 46vw" alt="Coastal cliff truss bridge overlooking quiet ocean horizon" class="photo-frame__img" width="1500" height="1000" loading="lazy" decoding="async">
+              </div>
             </div>
           </figure>
 
           <figure class="spread__c">
             <div class="photo-frame photo-frame--cinema-soft" tabindex="0">
-              <img src="./assets/images/photo-07.webp?v=20261203f" alt="Terraced valley and mountain ridge beneath summer clouds" class="photo-frame__img" width="1600" height="1000" loading="lazy">
+              <div class="photo-frame__plate">
+                <img src="./assets/images/photo-07.webp?v=20261210c" srcset="./assets/images/photo-07-800.webp?v=20261210c 800w, ./assets/images/photo-07-1200.webp?v=20261210c 1200w, ./assets/images/photo-07.webp?v=20261210c 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="Terraced valley and mountain ridge beneath summer clouds" class="photo-frame__img" width="1600" height="1000" loading="lazy" decoding="async">
+              </div>
             </div>
           </figure>
 
           <figure class="spread__d">
             <div class="photo-frame photo-frame--tall" data-video="photo-08" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-08.webp?v=20261203f" alt="Night alleyway illuminated by glowing paper lanterns in Tokyo" class="photo-frame__img" width="1050" height="1400" loading="lazy">
+                <img src="./assets/images/photo-08.webp?v=20261210c" srcset="./assets/images/photo-08-800.webp?v=20261210c 800w, ./assets/images/photo-08.webp?v=20261210c 1050w" sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 31vw" alt="Night alleyway illuminated by glowing paper lanterns in Tokyo" class="photo-frame__img" width="1050" height="1400" loading="lazy" decoding="async">
               </div>
             </div>
           </figure>
