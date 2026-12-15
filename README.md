@@ -14,6 +14,16 @@ Web Engineer **Masahiro Goto** (X: [@gomagomanomori](https://x.com/gomagomanomor
 - **アパーチャの一貫した動き:** イントロのスリット → FVを抜けると写真がスリットへ閉じる → 全面写真（Pl.02 / Pl.07）が開く（光が印画面に落ちる）→ About帯が開く、までを「開閉」ひとつの動きで統一。Works はインデックス番号・技術スタック常時表示のアーカイブ表、Interlude II だけ意図的に写真を重ねる。
 - **軽量キネティック演出:** 256px静止画グレインタイル（`grain.webp`）、初期ペイント前のFOUC防止スクリプト（`boot.js`）、2層プレートによるゼロリフロー視差＋図版ごとの奥行き差（`data-depth`）、写真のレンズ収束と図版番号（`Plate 03 / 08`）、スティッキー章見出し（`01 / 05`）、マスク付きスプリットライン見出し、写真の初回表示／フォーカス連動カラー現像、Practice直後と終盤の2点だけに載せたシネマグラフ（H.264優先・遅延ロードのループ動画）、WAAPIアコーディオン、シブリングディミング、下スクロールで退避するヘッダー、アパーチャのように開くAbout帯、コンテナ幅に合わせて1字ずつ組まれる署名、ページ間のView Transitionsをバニラ JS／CSSのみで実装（`prefers-reduced-motion`完全対応）。
 - **Zero Dependencies & Strict CSP (`.htaccess`):** 外部npmパッケージ・CDNフォント依存ゼロ。Xserver等のApache環境で `.htaccess` により `style-src 'self'; script-src 'self'; media-src 'self'; frame-ancestors 'none';` と静的アセットの長期キャッシュ・Gzip圧縮（`mod_deflate`）が適用されます。
+- **サブディレクトリの別アプリ保護:** 同じ公開ルート配下の `/sweets-palette/`（Laravel）と `/aquratum/`（Vue/Vite）には、`.htaccess` の `<If>` で `Content-Security-Policy` / `X-Frame-Options` / `Permissions-Policy` を適用しません（HSTS・`nosniff`・`Referrer-Policy` は全体適用）。アプリを追加するときは正規表現に名前を足してください。
+- **お問い合わせ導線:** Contact Form（Google フォーム）/ X / YOUTRUST の3窓口。CSPを緩めないよう、フォームは `<iframe>` 埋め込みではなく新しいタブで開く外部リンクにしています。フォームURLは `index.html` の Contact と `contact.html` の窓口一覧の2か所、取扱いは `privacy-policy.html` に記載。
+
+---
+
+## OGP画像
+
+`assets/images/og-image.jpg`（`1200x630` JPEG）を `index.html` / `contact.html` の `og:image` と `twitter:image`（`summary_large_image`）に絶対URLで指定しています。左に名前と見出し、右に `photo-01` を配置した構成で、ヘッドレスChromeで1200×630のHTMLを撮影して作りました。`?v=` は付けていないため、差し替えたら X の Card Validator 等でキャッシュを更新してください。
+
+独自ドメインへ移行するときは、`TODO_CANONICAL_DOMAIN` の canonical / `og:url` に加えて、`og:image` と `twitter:image` の `https://gomagomanomori.f5.si/` も置換対象です。
 
 ---
 

@@ -588,10 +588,10 @@ html.js-ready .rule-line.is-inview {
 }
 
 .hero__bio {
-  font-size: var(--fs-lead);
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
   line-height: 1.85;
-  color: var(--ink-body);
-  max-width: 34em;
+  color: var(--ink-primary);
+  max-width: 36em;
   margin-bottom: 2.5rem;
 }
 
@@ -1295,6 +1295,44 @@ html.js-ready .spread__c .plate-cap,
   .spread__a,
   .spread__d {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .interlude--spread .grid-12 {
+    row-gap: 1.75rem;
+  }
+
+  .interlude--spread {
+    padding-bottom: 3.5rem;
+  }
+
+  .spread__a,
+  .spread__b {
+    grid-column: span 6;
+    max-width: none;
+  }
+
+  .spread__b {
+    margin-top: 2.5rem;
+  }
+
+  .spread__b .photo-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .spread__a .plate-cap__total,
+  .spread__b .plate-cap__total {
+    display: none;
+  }
+
+  .spread__c {
+    margin-top: 0.75rem;
+  }
+
+  .spread__d {
+    grid-column: 5 / span 8;
+    max-width: none;
   }
 }
 

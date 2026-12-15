@@ -933,7 +933,7 @@
   /* ========================================================================
      9. Cinemagraph plates — H.264 first, lazy-mounted, Safari/iOS safe
      ======================================================================== */
-  var VIDEO_ASSET_VERSION = "20261215a";
+  var VIDEO_ASSET_VERSION = "20261216a";
   var videoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame[data-video]"));
   var videoStates = typeof WeakMap === "function" ? new WeakMap() : null;
   var approachObserver = null;

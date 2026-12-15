@@ -10,12 +10,12 @@
   <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/ を新ドメインへ差し替え -->
   <link rel="canonical" href="https://gomagomanomori.f5.si/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <script src="./assets/js/boot.js?v=20261215a"></script>
-  <link rel="preload" as="image" href="./assets/images/photo-01.webp?v=20261215a"
-    imagesrcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
+  <script src="./assets/js/boot.js?v=20261216a"></script>
+  <link rel="preload" as="image" href="./assets/images/photo-01.webp?v=20261216a"
+    imagesrcset="./assets/images/photo-01-800.webp?v=20261216a 800w, ./assets/images/photo-01.webp?v=20261216a 1200w"
     imagesizes="(max-width: 900px) 92vw, 38vw" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261215a">
-  <script src="./assets/js/main.js?v=20261215a" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261216a">
+  <script src="./assets/js/main.js?v=20261216a" defer></script>
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
@@ -24,10 +24,16 @@
   <meta property="og:title" content="Masahiro Goto — Architecture, Security &amp; Applied AI for Web Systems.">
   <meta property="og:description" content="2016年からWebシステムの設計・開発・保守に携わっています。レガシー環境の刷新や脆弱性対応、テスト自動化、業務へのAI導入が主な領域です。">
   <meta property="og:url" content="https://gomagomanomori.f5.si/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://gomagomanomori.f5.si/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Masahiro Goto — Architecture, Security &amp; Applied AI for Web Systems.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@gomagomanomori">
   <meta name="twitter:title" content="Masahiro Goto — Web Engineer">
   <meta name="twitter:description" content="Architecture, Security &amp; Applied AI for Web Systems.">
+  <meta name="twitter:image" content="https://gomagomanomori.f5.si/assets/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Masahiro Goto — Architecture, Security &amp; Applied AI for Web Systems.">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -72,8 +78,8 @@
       <span>Web Engineer &mdash; Tokyo</span>
     </div>
     <div class="intro__frame">
-      <img src="./assets/images/photo-01.webp?v=20261215a"
-        srcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
+      <img src="./assets/images/photo-01.webp?v=20261216a"
+        srcset="./assets/images/photo-01-800.webp?v=20261216a 800w, ./assets/images/photo-01.webp?v=20261216a 1200w"
         sizes="(max-width: 900px) 92vw, 38vw" alt="" class="intro__img" width="1200" height="1500"
         decoding="async">
     </div>
@@ -164,8 +170,8 @@
           <figure class="hero__media">
             <div class="photo-frame photo-frame--hero" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-01.webp?v=20261215a"
-                  srcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
+                <img src="./assets/images/photo-01.webp?v=20261216a"
+                  srcset="./assets/images/photo-01-800.webp?v=20261216a 800w, ./assets/images/photo-01.webp?v=20261216a 1200w"
                   sizes="(max-width: 900px) 92vw, 38vw"
                   alt="Architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img"
                   width="1200" height="1500" fetchpriority="high" decoding="async">
@@ -234,8 +240,8 @@
           <figure class="interlude__offset" data-aperture>
             <div class="photo-frame photo-frame--cinema" data-video="photo-04" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-04.webp?v=20261215a"
-                  srcset="./assets/images/photo-04-800.webp?v=20261215a 800w, ./assets/images/photo-04-1200.webp?v=20261215a 1200w, ./assets/images/photo-04.webp?v=20261215a 1600w"
+                <img src="./assets/images/photo-04.webp?v=20261216a"
+                  srcset="./assets/images/photo-04-800.webp?v=20261216a 800w, ./assets/images/photo-04-1200.webp?v=20261216a 1200w, ./assets/images/photo-04.webp?v=20261216a 1600w"
                   sizes="100vw" alt="Sunlit water ripples and underwater penguin silhouettes"
                   class="photo-frame__img" width="1600" height="900" loading="lazy" decoding="async">
               </div>
@@ -258,7 +264,7 @@
           <div class="chapter__body">
             <div class="rule-line" aria-hidden="true"></div>
             <div class="works-index">
-              <details class="work-item" data-reveal="fade">
+              <details class="work-item" open data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__num" aria-hidden="true">01</span>
                   <span class="work-item__title">動画配信システムの刷新調査・経理業務のAI自動化</span>
@@ -267,12 +273,12 @@
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
-                    古いRailsシステムの刷新に向けた影響調査と、DB更新・脆弱性リスクの整理、移行方針の比較および機能別の見積もりを作成しました。あわせて、請求書PDFやCSVからAWS
+                    Rails 4で稼働する古いシステムの刷新に向けて、影響調査とRDS強制更新・CVEリスクの評価、移行方針の比較および機能別の見積もりを作成しました。あわせて、請求書PDFやCSVからAWS
                     Bedrockで経理用の変換マスタを自動生成する仕組みを設計から開発まで担当しています。</p>
                 </div>
               </details>
 
-              <details class="work-item" data-reveal="fade">
+              <details class="work-item" open data-reveal="fade">
                 <summary class="work-item__summary">
                   <span class="work-item__num" aria-hidden="true">02</span>
                   <span class="work-item__title">大手決済システムの管理画面開発・セキュリティ改修</span>
@@ -281,7 +287,7 @@
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
-                    LaravelとAzureを用いた管理画面の設計・実装と、画面遷移ごとにトークンを更新する独自のCSRF対策を組み込みました。レガシーな審査系システムの刷新では、テスト項目書とPlaywrightを連動させた自動回帰テストの仕組みや脆弱性評価も手がけています。
+                    Laravel 12とAzureを用いた管理画面の設計・実装と、画面遷移ごとにトークンを更新する独自のCSRF対策を組み込みました。レガシーな審査系システムの刷新では、500項目を超えるテスト項目書とPlaywrightを連動させた自動回帰テストの仕組みや脆弱性評価も手がけています。
                   </p>
                 </div>
               </details>
@@ -295,7 +301,7 @@
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
-                    複数大学で運用されている申請システムの保守・段階刷新に加え、関連する派生システムの新規開発も手がけています。古いPHPやフレームワーク、DBのバージョンアップを止めずに進めつつ、テストの自動化や画面比較、脆弱性対応、本番切り替えまで継続して担当しています。
+                    複数大学で運用されている申請システムを4年以上保守し、PHP 5.6から8系への段階刷新と、関連する派生システムの新規開発を手がけています。フレームワークやDBの更新を止めずに進めつつ、900ケースを超える試験の自動化や画面比較、脆弱性対応、本番切り替えまで継続して担当しています。
                   </p>
                 </div>
               </details>
@@ -309,7 +315,7 @@
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">レガシーPHPで作られた既存システムのLaravel
-                    API化をリードしました。共通DB処理の整理や検証用データの保護設計、並行開発でのデグレ防止に向けた差分チェック、AIツールを活用した開発ルールの整備を行っています。</p>
+                    API化をリードしました。共通DB処理の整理や検証用データの保護設計、並行開発でのデグレ防止に向けた100件超のブランチ差分の解析、AIツールを活用した開発ルールの整備を行っています。</p>
                 </div>
               </details>
 
@@ -335,7 +341,7 @@
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
-                    外部プラグインに頼らず標準機能だけで保守しやすく組むWordPress構成を整備しました。そのほか介護系サービスの仕様整理、Stripeを使った予約決済の開発、EC-CUBE・Shopify構築、Flutterアプリの改修とE2Eテストなどを手がけています。
+                    外部プラグインに頼らず標準機能だけで保守しやすく組むWordPress構成を整備しました。そのほかドキュメントのない100名規模の介護系サービスの仕様整理、Stripeを使った予約決済の開発、EC-CUBE・Shopify構築、Flutterアプリの改修とE2Eテストなどを手がけています。
                   </p>
                 </div>
               </details>
@@ -352,8 +358,8 @@
           <figure class="interlude__wide" data-depth="0.2">
             <div class="photo-frame photo-frame--wide" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-02.webp?v=20261215a"
-                  srcset="./assets/images/photo-02-800.webp?v=20261215a 800w, ./assets/images/photo-02-1200.webp?v=20261215a 1200w, ./assets/images/photo-02.webp?v=20261215a 1500w"
+                <img src="./assets/images/photo-02.webp?v=20261216a"
+                  srcset="./assets/images/photo-02-800.webp?v=20261216a 800w, ./assets/images/photo-02-1200.webp?v=20261216a 1200w, ./assets/images/photo-02.webp?v=20261216a 1500w"
                   sizes="(max-width: 900px) 92vw, 62vw"
                   alt="Geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img"
                   width="1500" height="1000" loading="lazy" decoding="async">
@@ -365,8 +371,8 @@
           <figure class="interlude__tall" data-depth="-0.5">
             <div class="photo-frame photo-frame--tall" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-03.webp?v=20261215a"
-                  srcset="./assets/images/photo-03-800.webp?v=20261215a 800w, ./assets/images/photo-03.webp?v=20261215a 1050w"
+                <img src="./assets/images/photo-03.webp?v=20261216a"
+                  srcset="./assets/images/photo-03-800.webp?v=20261216a 800w, ./assets/images/photo-03.webp?v=20261216a 1050w"
                   sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 31vw"
                   alt="Concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img"
                   width="1050" height="1400" loading="lazy" decoding="async">
@@ -476,8 +482,8 @@
           <figure class="spread__a" data-depth="0.3">
             <div class="photo-frame photo-frame--portrait" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-05.webp?v=20261215a"
-                  srcset="./assets/images/photo-05-800.webp?v=20261215a 800w, ./assets/images/photo-05.webp?v=20261215a 1200w"
+                <img src="./assets/images/photo-05.webp?v=20261216a"
+                  srcset="./assets/images/photo-05-800.webp?v=20261216a 800w, ./assets/images/photo-05.webp?v=20261216a 1200w"
                   sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 38vw"
                   alt="Modern coastal pavilion under dramatic clouds and architectural eave" class="photo-frame__img"
                   width="1200" height="1500" loading="lazy" decoding="async">
@@ -489,8 +495,8 @@
           <figure class="spread__b" data-depth="-0.9">
             <div class="photo-frame photo-frame--wide" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-06.webp?v=20261215a"
-                  srcset="./assets/images/photo-06-800.webp?v=20261215a 800w, ./assets/images/photo-06-1200.webp?v=20261215a 1200w, ./assets/images/photo-06.webp?v=20261215a 1500w"
+                <img src="./assets/images/photo-06.webp?v=20261216a"
+                  srcset="./assets/images/photo-06-800.webp?v=20261216a 800w, ./assets/images/photo-06-1200.webp?v=20261216a 1200w, ./assets/images/photo-06.webp?v=20261216a 1500w"
                   sizes="(max-width: 900px) 92vw, 46vw" alt="Coastal cliff truss bridge overlooking quiet ocean horizon"
                   class="photo-frame__img" width="1500" height="1000" loading="lazy" decoding="async">
               </div>
@@ -501,8 +507,8 @@
           <figure class="spread__c" data-aperture>
             <div class="photo-frame photo-frame--cinema-soft" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-07.webp?v=20261215a"
-                  srcset="./assets/images/photo-07-800.webp?v=20261215a 800w, ./assets/images/photo-07-1200.webp?v=20261215a 1200w, ./assets/images/photo-07.webp?v=20261215a 1600w"
+                <img src="./assets/images/photo-07.webp?v=20261216a"
+                  srcset="./assets/images/photo-07-800.webp?v=20261216a 800w, ./assets/images/photo-07-1200.webp?v=20261216a 1200w, ./assets/images/photo-07.webp?v=20261216a 1600w"
                   sizes="100vw" alt="Terraced valley and mountain ridge beneath summer clouds"
                   class="photo-frame__img" width="1600" height="1000" loading="lazy" decoding="async">
               </div>
@@ -513,8 +519,8 @@
           <figure class="spread__d" data-depth="-0.6">
             <div class="photo-frame photo-frame--tall" data-video="photo-08" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-08.webp?v=20261215a"
-                  srcset="./assets/images/photo-08-800.webp?v=20261215a 800w, ./assets/images/photo-08.webp?v=20261215a 1050w"
+                <img src="./assets/images/photo-08.webp?v=20261216a"
+                  srcset="./assets/images/photo-08-800.webp?v=20261216a 800w, ./assets/images/photo-08.webp?v=20261216a 1050w"
                   sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 38vw"
                   alt="Night alleyway illuminated by glowing paper lanterns in Tokyo" class="photo-frame__img"
                   width="1050" height="1400" loading="lazy" decoding="async">
@@ -545,6 +551,11 @@
             技術顧問や外注見積もりの確認、古いシステムの調査・改修、業務へのAI導入など。仕様が固まる前や見積書1枚の段階から相談できます。
           </p>
           <nav class="contact-links" aria-label="Contact Channels">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzL9p0qYDBVleSeenIGv4A36U0XaGmkjgnyKCGlytqjFHByQ/viewform" class="contact-links__item" target="_blank"
+              rel="noopener noreferrer">
+              <span>Contact Form<span class="u-visually-hidden">（新しいタブで開きます）</span></span>
+              <span class="contact-links__arrow" aria-hidden="true">&#8599;</span>
+            </a>
             <a href="https://x.com/gomagomanomori" class="contact-links__item" target="_blank"
               rel="noopener noreferrer">
               <span>X (@gomagomanomori)<span class="u-visually-hidden">（新しいタブで開きます）</span></span>
