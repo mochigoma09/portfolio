@@ -10,12 +10,12 @@
   <!-- TODO_CANONICAL_DOMAIN: 独自ドメイン移行時は https://gomagomanomori.f5.si/ を新ドメインへ差し替え -->
   <link rel="canonical" href="https://gomagomanomori.f5.si/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <script src="./assets/js/boot.js?v=20261210c"></script>
-  <link rel="preload" as="image" href="./assets/images/photo-01.webp?v=20261210c"
-    imagesrcset="./assets/images/photo-01-800.webp?v=20261210c 800w, ./assets/images/photo-01.webp?v=20261210c 1200w"
+  <script src="./assets/js/boot.js?v=20261215a"></script>
+  <link rel="preload" as="image" href="./assets/images/photo-01.webp?v=20261215a"
+    imagesrcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
     imagesizes="(max-width: 900px) 92vw, 38vw" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261210c">
-  <script src="./assets/js/main.js?v=20261210c" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261215a">
+  <script src="./assets/js/main.js?v=20261215a" defer></script>
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
@@ -64,6 +64,28 @@
 </head>
 
 <body>
+  <!-- Intro: Exposure (first visit per session only; skipped under reduced motion) -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__bg"></div>
+    <div class="intro__bar intro__bar--top">
+      <span>Masahiro Goto</span>
+      <span>Web Engineer &mdash; Tokyo</span>
+    </div>
+    <div class="intro__frame">
+      <img src="./assets/images/photo-01.webp?v=20261215a"
+        srcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
+        sizes="(max-width: 900px) 92vw, 38vw" alt="" class="intro__img" width="1200" height="1500"
+        decoding="async">
+    </div>
+    <ol class="intro__index">
+      <li>Architecture</li>
+      <li>Security</li>
+      <li>Applied AI</li>
+    </ol>
+    <span class="intro__count">000</span>
+    <span class="intro__rule"></span>
+  </div>
+
   <!-- Layer 1: Living Architectural Light Canvas & Film Grain -->
   <canvas id="ambient-canvas" class="ambient-canvas" width="320" height="200" aria-hidden="true"></canvas>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -120,7 +142,7 @@
             </span>
             <h1 id="hero-heading" class="hero__title">
               <span class="line-mask"><span class="line-inner">Architecture, Security &amp;</span></span>
-              <span class="line-mask"><span class="line-inner">Applied AI for Web Systems.</span></span>
+              <span class="line-mask"><span class="line-inner">Applied AI <span class="hero__title-tail">for Web Systems.</span></span></span>
             </h1>
             <p class="hero__bio" data-reveal="fade" data-delay="1">
               2016年からWebシステムの設計・開発・保守に携わっています。<br>
@@ -142,13 +164,14 @@
           <figure class="hero__media">
             <div class="photo-frame photo-frame--hero" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-01.webp?v=20261210c"
-                  srcset="./assets/images/photo-01-800.webp?v=20261210c 800w, ./assets/images/photo-01.webp?v=20261210c 1200w"
+                <img src="./assets/images/photo-01.webp?v=20261215a"
+                  srcset="./assets/images/photo-01-800.webp?v=20261215a 800w, ./assets/images/photo-01.webp?v=20261215a 1200w"
                   sizes="(max-width: 900px) 92vw, 38vw"
                   alt="Architectural atrium with steel trusses and glass bridges in Tokyo" class="photo-frame__img"
                   width="1200" height="1500" fetchpriority="high" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Atrium, Tokyo</span><span>01<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
         </div>
       </div>
@@ -158,8 +181,9 @@
     <section id="practice" class="chapter" aria-labelledby="practice-heading">
       <div class="container">
         <div class="grid-12">
-          <div class="chapter__aside" data-reveal="fade">
-            <h2 id="practice-heading" class="chapter__heading">Practice</h2>
+          <div class="chapter__aside">
+            <span class="chapter__index" data-reveal="fade" aria-hidden="true">01<span class="chapter__total">/05</span></span>
+            <h2 id="practice-heading" class="chapter__heading"><span class="line-mask"><span class="line-inner">Practice</span></span></h2>
           </div>
 
           <div class="chapter__body">
@@ -207,15 +231,16 @@
     <section class="interlude" aria-label="Photography">
       <div class="container">
         <div class="grid-12">
-          <figure class="interlude__offset">
+          <figure class="interlude__offset" data-aperture>
             <div class="photo-frame photo-frame--cinema" data-video="photo-04" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-04.webp?v=20261210c"
-                  srcset="./assets/images/photo-04-800.webp?v=20261210c 800w, ./assets/images/photo-04-1200.webp?v=20261210c 1200w, ./assets/images/photo-04.webp?v=20261210c 1600w"
-                  sizes="(max-width: 900px) 92vw, 70vw" alt="Sunlit water ripples and underwater penguin silhouettes"
+                <img src="./assets/images/photo-04.webp?v=20261215a"
+                  srcset="./assets/images/photo-04-800.webp?v=20261215a 800w, ./assets/images/photo-04-1200.webp?v=20261215a 1200w, ./assets/images/photo-04.webp?v=20261215a 1600w"
+                  sizes="100vw" alt="Sunlit water ripples and underwater penguin silhouettes"
                   class="photo-frame__img" width="1600" height="900" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Water, sunlit</span><span>02<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
         </div>
       </div>
@@ -225,8 +250,9 @@
     <section id="works" class="chapter" aria-labelledby="works-heading">
       <div class="container">
         <div class="grid-12">
-          <div class="chapter__aside" data-reveal="fade">
-            <h2 id="works-heading" class="chapter__heading">Works</h2>
+          <div class="chapter__aside">
+            <span class="chapter__index" data-reveal="fade" aria-hidden="true">02<span class="chapter__total">/05</span></span>
+            <h2 id="works-heading" class="chapter__heading"><span class="line-mask"><span class="line-inner">Works</span></span></h2>
           </div>
 
           <div class="chapter__body">
@@ -234,83 +260,83 @@
             <div class="works-index">
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">01</span>
                   <span class="work-item__title">動画配信システムの刷新調査・経理業務のAI自動化</span>
+                  <span class="work-item__stack">AWS &middot; Bedrock &middot; Ruby on Rails &middot; Python &middot; TypeScript &middot; React &middot; MySQL</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
                     古いRailsシステムの刷新に向けた影響調査と、DB更新・脆弱性リスクの整理、移行方針の比較および機能別の見積もりを作成しました。あわせて、請求書PDFやCSVからAWS
                     Bedrockで経理用の変換マスタを自動生成する仕組みを設計から開発まで担当しています。</p>
-                  <p class="work-item__stack">AWS &middot; Bedrock &middot; Ruby on Rails &middot; Python &middot;
-                    TypeScript &middot; React &middot; MySQL</p>
                 </div>
               </details>
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">02</span>
                   <span class="work-item__title">大手決済システムの管理画面開発・セキュリティ改修</span>
+                  <span class="work-item__stack">PHP &middot; Laravel &middot; Azure &middot; Playwright &middot; Python &middot; Figma</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
                     LaravelとAzureを用いた管理画面の設計・実装と、画面遷移ごとにトークンを更新する独自のCSRF対策を組み込みました。レガシーな審査系システムの刷新では、テスト項目書とPlaywrightを連動させた自動回帰テストの仕組みや脆弱性評価も手がけています。
                   </p>
-                  <p class="work-item__stack">PHP &middot; Laravel &middot; Azure &middot; Playwright &middot; Python
-                    &middot; Figma</p>
                 </div>
               </details>
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">03</span>
                   <span class="work-item__title">大学向け申請システムの刷新・派生システム開発</span>
+                  <span class="work-item__stack">PHP &middot; Laravel &middot; CakePHP &middot; AWS &middot; MySQL &middot; Docker &middot; PHPUnit</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
                     複数大学で運用されている申請システムの保守・段階刷新に加え、関連する派生システムの新規開発も手がけています。古いPHPやフレームワーク、DBのバージョンアップを止めずに進めつつ、テストの自動化や画面比較、脆弱性対応、本番切り替えまで継続して担当しています。
                   </p>
-                  <p class="work-item__stack">PHP &middot; Laravel &middot; CakePHP &middot; AWS &middot; MySQL &middot;
-                    Docker &middot; PHPUnit</p>
                 </div>
               </details>
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">04</span>
                   <span class="work-item__title">家賃保証システムのAPI化・刷新支援</span>
+                  <span class="work-item__stack">PHP &middot; Laravel &middot; MySQL &middot; MariaDB &middot; Docker &middot; Git</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">レガシーPHPで作られた既存システムのLaravel
                     API化をリードしました。共通DB処理の整理や検証用データの保護設計、並行開発でのデグレ防止に向けた差分チェック、AIツールを活用した開発ルールの整備を行っています。</p>
-                  <p class="work-item__stack">PHP &middot; Laravel &middot; MySQL &middot; MariaDB &middot; Docker
-                    &middot; Git</p>
                 </div>
               </details>
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">05</span>
                   <span class="work-item__title">共有サーバー環境での案件メールAI解析システム</span>
+                  <span class="work-item__stack">Laravel &middot; Livewire &middot; MySQL &middot; Gemini API &middot; Backlog API &middot; Slack</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">常駐プロセスが使えずWAFの誤検知も起きやすい共有サーバー環境で、cronによる非同期処理とGemini
                     APIを使ったメール解析システムを開発しました。不要案件の自動学習やWAF回避の工夫、エラー通知から原因を半自動で追える仕組みまで組み込んでいます。</p>
-                  <p class="work-item__stack">Laravel &middot; Livewire &middot; MySQL &middot; Gemini API &middot;
-                    Backlog API &middot; Slack</p>
                 </div>
               </details>
 
               <details class="work-item" data-reveal="fade">
                 <summary class="work-item__summary">
+                  <span class="work-item__num" aria-hidden="true">06</span>
                   <span class="work-item__title">WordPress標準構成・予約決済・EC開発</span>
+                  <span class="work-item__stack">WordPress (Core API) &middot; EC-CUBE &middot; Shopify &middot; Stripe &middot; Flutter &middot; Vue.js</span>
                   <span class="work-item__toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="work-item__detail">
                   <p class="work-item__desc">
                     外部プラグインに頼らず標準機能だけで保守しやすく組むWordPress構成を整備しました。そのほか介護系サービスの仕様整理、Stripeを使った予約決済の開発、EC-CUBE・Shopify構築、Flutterアプリの改修とE2Eテストなどを手がけています。
                   </p>
-                  <p class="work-item__stack">WordPress (Core API) &middot; EC-CUBE &middot; Shopify &middot; Stripe
-                    &middot; Flutter &middot; Vue.js</p>
                 </div>
               </details>
             </div>
@@ -323,28 +349,30 @@
     <section class="interlude" aria-label="Photography">
       <div class="container">
         <div class="grid-12">
-          <figure class="interlude__wide">
+          <figure class="interlude__wide" data-depth="0.2">
             <div class="photo-frame photo-frame--wide" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-02.webp?v=20261210c"
-                  srcset="./assets/images/photo-02-800.webp?v=20261210c 800w, ./assets/images/photo-02-1200.webp?v=20261210c 1200w, ./assets/images/photo-02.webp?v=20261210c 1500w"
-                  sizes="(max-width: 900px) 92vw, 54vw"
+                <img src="./assets/images/photo-02.webp?v=20261215a"
+                  srcset="./assets/images/photo-02-800.webp?v=20261215a 800w, ./assets/images/photo-02-1200.webp?v=20261215a 1200w, ./assets/images/photo-02.webp?v=20261215a 1500w"
+                  sizes="(max-width: 900px) 92vw, 62vw"
                   alt="Geometric facade panels and glass curtain wall reflecting sunlight" class="photo-frame__img"
                   width="1500" height="1000" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Facade, glass</span><span>03<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
 
-          <figure class="interlude__tall">
+          <figure class="interlude__tall" data-depth="-0.5">
             <div class="photo-frame photo-frame--tall" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-03.webp?v=20261210c"
-                  srcset="./assets/images/photo-03-800.webp?v=20261210c 800w, ./assets/images/photo-03.webp?v=20261210c 1050w"
+                <img src="./assets/images/photo-03.webp?v=20261215a"
+                  srcset="./assets/images/photo-03-800.webp?v=20261215a 800w, ./assets/images/photo-03.webp?v=20261215a 1050w"
                   sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 31vw"
                   alt="Concrete steps leading toward a minimalist tower against open sky" class="photo-frame__img"
                   width="1050" height="1400" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Steps, tower</span><span>04<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
         </div>
       </div>
@@ -354,8 +382,9 @@
     <section id="lab" class="chapter" aria-labelledby="lab-heading">
       <div class="container">
         <div class="grid-12">
-          <div class="chapter__aside" data-reveal="fade">
-            <h2 id="lab-heading" class="chapter__heading">Lab</h2>
+          <div class="chapter__aside">
+            <span class="chapter__index" data-reveal="fade" aria-hidden="true">03<span class="chapter__total">/05</span></span>
+            <h2 id="lab-heading" class="chapter__heading"><span class="line-mask"><span class="line-inner">Lab</span></span></h2>
           </div>
 
           <div class="chapter__body">
@@ -410,8 +439,9 @@
     <section id="stack" class="chapter" aria-labelledby="stack-heading">
       <div class="container">
         <div class="grid-12">
-          <div class="chapter__aside" data-reveal="fade">
-            <h2 id="stack-heading" class="chapter__heading">Stack</h2>
+          <div class="chapter__aside">
+            <span class="chapter__index" data-reveal="fade" aria-hidden="true">04<span class="chapter__total">/05</span></span>
+            <h2 id="stack-heading" class="chapter__heading"><span class="line-mask"><span class="line-inner">Stack</span></span></h2>
           </div>
 
           <div class="chapter__body">
@@ -443,50 +473,54 @@
     <section class="interlude interlude--spread" aria-label="Photography">
       <div class="container">
         <div class="grid-12">
-          <figure class="spread__a">
+          <figure class="spread__a" data-depth="0.3">
             <div class="photo-frame photo-frame--portrait" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-05.webp?v=20261210c"
-                  srcset="./assets/images/photo-05-800.webp?v=20261210c 800w, ./assets/images/photo-05.webp?v=20261210c 1200w"
+                <img src="./assets/images/photo-05.webp?v=20261215a"
+                  srcset="./assets/images/photo-05-800.webp?v=20261215a 800w, ./assets/images/photo-05.webp?v=20261215a 1200w"
                   sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 38vw"
                   alt="Modern coastal pavilion under dramatic clouds and architectural eave" class="photo-frame__img"
                   width="1200" height="1500" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Pavilion, clouds</span><span>05<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
 
-          <figure class="spread__b">
+          <figure class="spread__b" data-depth="-0.9">
             <div class="photo-frame photo-frame--wide" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-06.webp?v=20261210c"
-                  srcset="./assets/images/photo-06-800.webp?v=20261210c 800w, ./assets/images/photo-06-1200.webp?v=20261210c 1200w, ./assets/images/photo-06.webp?v=20261210c 1500w"
+                <img src="./assets/images/photo-06.webp?v=20261215a"
+                  srcset="./assets/images/photo-06-800.webp?v=20261215a 800w, ./assets/images/photo-06-1200.webp?v=20261215a 1200w, ./assets/images/photo-06.webp?v=20261215a 1500w"
                   sizes="(max-width: 900px) 92vw, 46vw" alt="Coastal cliff truss bridge overlooking quiet ocean horizon"
                   class="photo-frame__img" width="1500" height="1000" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Coast, truss bridge</span><span>06<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
 
-          <figure class="spread__c">
+          <figure class="spread__c" data-aperture>
             <div class="photo-frame photo-frame--cinema-soft" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-07.webp?v=20261210c"
-                  srcset="./assets/images/photo-07-800.webp?v=20261210c 800w, ./assets/images/photo-07-1200.webp?v=20261210c 1200w, ./assets/images/photo-07.webp?v=20261210c 1600w"
-                  sizes="(max-width: 900px) 92vw, 46vw" alt="Terraced valley and mountain ridge beneath summer clouds"
+                <img src="./assets/images/photo-07.webp?v=20261215a"
+                  srcset="./assets/images/photo-07-800.webp?v=20261215a 800w, ./assets/images/photo-07-1200.webp?v=20261215a 1200w, ./assets/images/photo-07.webp?v=20261215a 1600w"
+                  sizes="100vw" alt="Terraced valley and mountain ridge beneath summer clouds"
                   class="photo-frame__img" width="1600" height="1000" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Terraced valley</span><span>07<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
 
-          <figure class="spread__d">
+          <figure class="spread__d" data-depth="-0.6">
             <div class="photo-frame photo-frame--tall" data-video="photo-08" tabindex="0">
               <div class="photo-frame__plate">
-                <img src="./assets/images/photo-08.webp?v=20261210c"
-                  srcset="./assets/images/photo-08-800.webp?v=20261210c 800w, ./assets/images/photo-08.webp?v=20261210c 1050w"
-                  sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 31vw"
+                <img src="./assets/images/photo-08.webp?v=20261215a"
+                  srcset="./assets/images/photo-08-800.webp?v=20261215a 800w, ./assets/images/photo-08.webp?v=20261215a 1050w"
+                  sizes="(max-width: 639px) 92vw, (max-width: 900px) 384px, 38vw"
                   alt="Night alleyway illuminated by glowing paper lanterns in Tokyo" class="photo-frame__img"
                   width="1050" height="1400" loading="lazy" decoding="async">
               </div>
             </div>
+            <span class="plate-cap" aria-hidden="true"><span>Alley, night</span><span>08<span class="plate-cap__total"> / 08</span></span></span>
           </figure>
         </div>
       </div>
@@ -494,11 +528,11 @@
   </main>
 
   <!-- Scene 6: Dark Closing Band (About, Contact & Footer) -->
-  <section id="about" class="closing-band" aria-labelledby="about-heading">
+  <section id="about" class="closing-band" data-aperture aria-labelledby="about-heading">
     <div class="container">
       <div class="grid-12">
         <div class="closing-about" data-reveal="fade">
-          <h2 id="about-heading" class="closing__heading">About</h2>
+          <h2 id="about-heading" class="closing__heading"><span class="closing__index" aria-hidden="true">05<span class="closing__total">/05</span></span>About</h2>
           <p class="closing-about__name">Masahiro Goto</p>
           <p class="closing-about__text">
             東京を拠点に、2016年からWebエンジニアとして活動しています。フリーランス期間を経て、現在は正社員のかたわら副業で開発や技術相談を受けています。基本情報技術者。宣材やポートレート、街撮りなどの写真撮影も承っています。
@@ -524,6 +558,8 @@
           </nav>
         </div>
       </div>
+
+      <p class="signature" aria-hidden="true"><span class="signature__line"><span class="signature__word">Masahiro</span> <span class="signature__word">Goto</span></span></p>
 
       <footer class="site-footer">
         <span>&copy; 2026 Masahiro Goto</span>

@@ -16,16 +16,33 @@
      ======================================================================== */
   var canvas = document.getElementById("ambient-canvas");
   var ctx = canvas ? canvas.getContext("2d") : null;
+  var shaftCanvas = ctx ? document.createElement("canvas") : null;
+  var shaftCtx = shaftCanvas ? shaftCanvas.getContext("2d") : null;
   var progressEl = document.querySelector(".scroll-progress");
+  var drawerEl = document.getElementById("mobile-nav-dialog");
+  var headerEl = document.querySelector(".site-header");
+  var heroMedia = document.querySelector(".hero__media");
+  var lastClose = "";
+  var nextClose = "0";
+  var apertures = Array.prototype.map.call(document.querySelectorAll("[data-aperture]"), function (el) {
+    return { el: el, last: "", next: "" };
+  });
+  var lastScrollY = window.scrollY || 0;
 
   var photoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame"));
   var supportsIO = "IntersectionObserver" in window;
+  var depthQuery = window.matchMedia("(min-width: 901px)");
   var frames = photoFrames.map(function (frame) {
+    var fig = frame.closest("[data-depth]");
     return {
       frame: frame,
+      fig: fig,
+      depth: fig ? parseFloat(fig.getAttribute("data-depth")) || 0 : 0,
       isNear: !supportsIO,
       lastPy: "",
-      nextPy: ""
+      nextPy: "",
+      lastFy: "",
+      nextFy: ""
     };
   });
 
@@ -45,28 +62,124 @@
   function refreshViewportMetrics() {
     cachedVh = window.innerHeight || 800;
     cachedScrollable = Math.max(0, root.scrollHeight - cachedVh);
+    sizeAmbientCanvas();
   }
+
+  /* Canvas keeps the viewport's aspect at a tiny resolution; CSS upscaling softens every edge. */
+  function sizeAmbientCanvas() {
+    if (!canvas) return;
+    var vw = window.innerWidth || 1280;
+    var vh = window.innerHeight || 800;
+    var long = 320;
+    var cw = vw >= vh ? long : Math.max(96, Math.round(long * vw / vh));
+    var ch = vw >= vh ? Math.max(96, Math.round(long * vh / vw)) : long;
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+      drawnScrollP = -1;
+    }
+  }
+
+  /*
+   * A day of light: the page reads as one day, from the morning atrium (Pl. 01)
+   * to the lantern-lit alley (Pl. 08) that hands over to the dark closing band.
+   * Ground stays light enough for --ink-muted to keep >= 4.5:1 at every stop.
+   */
+  var DAY = [
+    { p: 0.0, ground: [235, 238, 240], light: [253, 254, 255], a: 0.95, angle: -64, x: 0.84 },
+    { p: 0.3, ground: [239, 239, 235], light: [255, 255, 251], a: 0.95, angle: -52, x: 0.6 },
+    { p: 0.6, ground: [240, 232, 220], light: [255, 249, 237], a: 0.9, angle: -40, x: 0.34 },
+    { p: 0.84, ground: [224, 221, 220], light: [247, 240, 236], a: 0.7, angle: -27, x: 0.08 },
+    { p: 1.0, ground: [216, 215, 216], light: [238, 234, 233], a: 0.5, angle: -22, x: -0.02 }
+  ];
+
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function sampleDay(p) {
+    var i = 0;
+    while (i < DAY.length - 2 && p > DAY[i + 1].p) i++;
+    var s0 = DAY[i];
+    var s1 = DAY[i + 1];
+    var t = Math.max(0, Math.min(1, (p - s0.p) / (s1.p - s0.p)));
+    t = t * t * (3 - 2 * t);
+    return {
+      ground: [mix(s0.ground[0], s1.ground[0], t), mix(s0.ground[1], s1.ground[1], t), mix(s0.ground[2], s1.ground[2], t)],
+      light: [mix(s0.light[0], s1.light[0], t), mix(s0.light[1], s1.light[1], t), mix(s0.light[2], s1.light[2], t)],
+      a: mix(s0.a, s1.a, t),
+      angle: mix(s0.angle, s1.angle, t),
+      x: mix(s0.x, s1.x, t)
+    };
+  }
+
+  function rgb(c, alpha) {
+    return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + alpha + ")";
+  }
+
+  /* Window mullions: three soft shafts of different widths, like light through a curtain wall */
+  var SHAFTS = [
+    { off: 0, width: 0.085, gain: 1 },
+    { off: 0.115, width: 0.032, gain: 0.9 },
+    { off: 0.19, width: 0.06, gain: 0.85 },
+    { off: 0.285, width: 0.02, gain: 0.7 },
+    { off: 0.36, width: 0.045, gain: 0.6 }
+  ];
 
   function drawAmbientCanvas() {
     if (!ctx || !canvas) return;
     var w = canvas.width;
     var h = canvas.height;
+    var still = reduceMotionQuery.matches;
+    var day = sampleDay(still ? 0.32 : scrollP);
 
-    /* Base canvas rests strictly within -5 luminance of --surface-white (#f9f9f7) */
-    ctx.fillStyle = "rgb(244, 244, 242)";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = rgb(day.ground, 1);
     ctx.fillRect(0, 0, w, h);
 
-    if (!reduceMotionQuery.matches) {
-      var gx1 = w * (0.15 + 0.7 * scrollP + (mouseX - 0.5) * 0.14);
-      var gy1 = h * (0.18 + 0.64 * scrollP + (mouseY - 0.5) * 0.12);
-      var r1 = Math.max(w, h) * 0.72;
+    var target = shaftCtx || ctx;
+    if (shaftCtx) {
+      shaftCanvas.width = w;
+      shaftCanvas.height = h;
+    }
 
-      var grad1 = ctx.createRadialGradient(gx1, gy1, 0, gx1, gy1, r1);
-      grad1.addColorStop(0, "rgba(255, 255, 254, 0.92)");
-      grad1.addColorStop(0.55, "rgba(250, 250, 248, 0.48)");
-      grad1.addColorStop(1, "rgba(244, 244, 242, 0)");
-      ctx.fillStyle = grad1;
-      ctx.fillRect(0, 0, w, h);
+    var diag = Math.sqrt(w * w + h * h);
+    var rad = day.angle * Math.PI / 180;
+    var px = still ? 0 : (mouseX - 0.5) * 0.06;
+    var py = still ? 0 : (mouseY - 0.5) * 0.04;
+
+    for (var i = 0; i < SHAFTS.length; i++) {
+      var s = SHAFTS[i];
+      var bw = s.width * w * (w < h ? 1.6 : 1);
+      var cx = (day.x + s.off + px) * w;
+      var cy = (0.35 + py) * h;
+      target.setTransform(Math.cos(rad), Math.sin(rad), -Math.sin(rad), Math.cos(rad), cx, cy);
+      var g = target.createLinearGradient(0, -bw, 0, bw);
+      var peak = day.a * s.gain;
+      g.addColorStop(0, rgb(day.light, 0));
+      g.addColorStop(0.3, rgb(day.light, peak));
+      g.addColorStop(0.7, rgb(day.light, peak));
+      g.addColorStop(1, rgb(day.light, 0));
+      target.fillStyle = g;
+      target.fillRect(-diag, -bw, diag * 2, bw * 2);
+    }
+    target.setTransform(1, 0, 0, 1, 0, 0);
+
+    if (shaftCtx) {
+      /* Light falls fully in the margins and only faintly across the reading column */
+      var wide = w > h;
+      var m = shaftCtx.createLinearGradient(0, 0, w, 0);
+      m.addColorStop(0, "rgba(0,0,0,1)");
+      m.addColorStop(wide ? 0.12 : 0.04, "rgba(0,0,0,1)");
+      m.addColorStop(wide ? 0.2 : 0.12, "rgba(0,0,0,0.3)");
+      m.addColorStop(wide ? 0.82 : 0.88, "rgba(0,0,0,0.3)");
+      m.addColorStop(wide ? 0.9 : 0.96, "rgba(0,0,0,1)");
+      m.addColorStop(1, "rgba(0,0,0,1)");
+      shaftCtx.globalCompositeOperation = "destination-in";
+      shaftCtx.fillStyle = m;
+      shaftCtx.fillRect(0, 0, w, h);
+      shaftCtx.globalCompositeOperation = "source-over";
+      ctx.drawImage(shaftCanvas, 0, 0);
     }
 
     drawnScrollP = scrollP;
@@ -111,6 +224,17 @@
       : 0;
 
     if (reduceMotionQuery.matches) {
+      if (headerEl) headerEl.classList.remove("is-tucked");
+      if (heroMedia && lastClose !== "0") {
+        lastClose = "0";
+        heroMedia.style.setProperty("--close", "0");
+      }
+      apertures.forEach(function (ap) {
+        if (ap.last !== "1") {
+          ap.last = "1";
+          ap.el.style.setProperty("--open", "1");
+        }
+      });
       if (progressEl && lastProgressP !== "0") {
         lastProgressP = "0";
         progressEl.style.setProperty("--p", "0");
@@ -119,6 +243,10 @@
         if (item.lastPy !== "0px") {
           item.lastPy = "0px";
           item.frame.style.setProperty("--py", "0px");
+        }
+        if (item.fig && item.lastFy !== "0px") {
+          item.lastFy = "0px";
+          item.fig.style.setProperty("--fy", "0px");
         }
       });
       return;
@@ -134,15 +262,48 @@
     var vh = cachedVh;
     var i;
     var item;
+    var y = window.scrollY || 0;
+    if (heroMedia) {
+      var hr = heroMedia.getBoundingClientRect();
+      var close = hr.bottom > 0 && hr.top < vh ? Math.max(0, Math.min(1, -hr.top / (hr.height * 0.9))) : (hr.bottom <= 0 ? 1 : 0);
+      nextClose = (close * close).toFixed(3);
+    }
+    for (i = 0; i < apertures.length; i++) {
+      var aTop = apertures[i].el.getBoundingClientRect().top;
+      var open = Math.max(0, Math.min(1, (vh - aTop) / (vh * 0.8)));
+      open = 1 - Math.pow(1 - open, 3);
+      apertures[i].next = open.toFixed(3);
+    }
     for (i = 0; i < frames.length; i++) {
       item = frames[i];
       if (!item.isNear) continue;
       var rect = item.frame.getBoundingClientRect();
-      var center = rect.top + rect.height * 0.5;
+      var center = rect.top + rect.height * 0.5 - (parseFloat(item.lastFy) || 0);
       var rel = Math.max(-1, Math.min(1, (center - vh * 0.5) / (vh * 0.7)));
       var maxShift = Math.min(22, rect.height * 0.042);
       item.nextPy = (rel * -maxShift).toFixed(2) + "px";
+      item.nextFy = item.fig && depthQuery.matches ? (rel * item.depth * 56).toFixed(1) + "px" : "0px";
     }
+
+    if (heroMedia && nextClose !== lastClose) {
+      lastClose = nextClose;
+      heroMedia.style.setProperty("--close", nextClose);
+    }
+    for (i = 0; i < apertures.length; i++) {
+      if (apertures[i].next !== apertures[i].last) {
+        apertures[i].last = apertures[i].next;
+        apertures[i].el.style.setProperty("--open", apertures[i].next);
+      }
+    }
+
+    if (headerEl && !(drawerEl && drawerEl.open)) {
+      if (y < 240 || y < lastScrollY - 6) {
+        headerEl.classList.remove("is-tucked");
+      } else if (y > lastScrollY + 6 && y > 480) {
+        headerEl.classList.add("is-tucked");
+      }
+    }
+    if (Math.abs(y - lastScrollY) > 6) lastScrollY = y;
 
     for (i = 0; i < frames.length; i++) {
       item = frames[i];
@@ -150,6 +311,10 @@
       if (item.nextPy !== item.lastPy) {
         item.lastPy = item.nextPy;
         item.frame.style.setProperty("--py", item.nextPy);
+      }
+      if (item.fig && item.nextFy !== item.lastFy) {
+        item.lastFy = item.nextFy;
+        item.fig.style.setProperty("--fy", item.nextFy);
       }
     }
   }
@@ -263,9 +428,47 @@
   /* ========================================================================
      2. Safe Viewport Reveal + Staggered Lines & Hairline Drawing
      ======================================================================== */
+  /* Closing signature: split into characters for a typeset stagger (decorative, aria-hidden) */
+  Array.prototype.forEach.call(document.querySelectorAll(".signature__word"), function (word, wi) {
+    var text = word.textContent || "";
+    word.textContent = "";
+    for (var c = 0; c < text.length; c++) {
+      var ch = document.createElement("span");
+      ch.className = "signature__char";
+      ch.textContent = text.charAt(c);
+      ch.style.setProperty("--i", String(c + wi * 9));
+      word.appendChild(ch);
+    }
+  });
+
+  /* Fit the signature to the measure exactly, whatever system font renders it */
+  var signatureLine = document.querySelector(".signature__line");
+  function fitSignature() {
+    if (!signatureLine || !signatureLine.parentNode) return;
+    var box = signatureLine.parentNode.clientWidth;
+    signatureLine.style.fontSize = "";
+    var w = signatureLine.getBoundingClientRect().width;
+    if (!box || !w) return;
+    var fs = parseFloat(getComputedStyle(signatureLine).fontSize) || 0;
+    signatureLine.style.fontSize = (fs * (box / w) * 0.995).toFixed(2) + "px";
+  }
+  fitSignature();
+  window.addEventListener("resize", fitSignature, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSignature);
+
   var revealTargets = Array.prototype.slice.call(
-    document.querySelectorAll('.line-mask, [data-reveal="fade"], .photo-frame, .rule-line')
+    document.querySelectorAll('.line-mask, [data-reveal="fade"], .photo-frame, .rule-line, .signature')
   );
+  var introEl = document.querySelector(".intro");
+  var introPending = !!introEl && root.classList.contains("is-intro") && !reduceMotionQuery.matches;
+  var heroFrame = document.querySelector(".photo-frame--hero");
+  if (!introPending) root.classList.remove("is-intro");
+
+  function enterHero() {
+    document.querySelectorAll(".hero .line-mask, .hero [data-reveal='fade'], .hero .photo-frame").forEach(function (el) {
+      markInView(el, false);
+    });
+  }
 
   function markInView(el, immediate) {
     if (!el) return;
@@ -328,14 +531,12 @@
       }
     });
 
-    /* Hero entrance triggered smoothly on next frame after paint */
-    window.requestAnimationFrame(function () {
+    /* Hero entrance: after the intro hand-off, or on the next frame after paint */
+    if (!introPending) {
       window.requestAnimationFrame(function () {
-        document.querySelectorAll(".hero .line-mask, .hero [data-reveal='fade'], .hero .photo-frame").forEach(function (el) {
-          markInView(el, false);
-        });
+        window.requestAnimationFrame(enterHero);
       });
-    });
+    }
   } else {
     revealTargets.forEach(function (el) {
       markInView(el, true);
@@ -425,6 +626,7 @@
       );
 
       photoFrames.forEach(function (frame) {
+        if (introPending && frame === heroFrame) return;
         colorObserver.observe(frame);
       });
     }
@@ -731,7 +933,7 @@
   /* ========================================================================
      9. Cinemagraph plates — H.264 first, lazy-mounted, Safari/iOS safe
      ======================================================================== */
-  var VIDEO_ASSET_VERSION = "20261210c";
+  var VIDEO_ASSET_VERSION = "20261215a";
   var videoFrames = Array.prototype.slice.call(document.querySelectorAll(".photo-frame[data-video]"));
   var videoStates = typeof WeakMap === "function" ? new WeakMap() : null;
   var approachObserver = null;
@@ -932,4 +1134,183 @@
   }
 
   setupVideos();
+
+  /* ========================================================================
+     10. Intro — Exposure: a negative opens through a slit shutter while the
+         page loads, turns positive, then lands as the hero plate.
+     ======================================================================== */
+  function runIntro() {
+    var frameEl = introEl.querySelector(".intro__frame");
+    var imgEl = introEl.querySelector(".intro__img");
+    var bgEl = introEl.querySelector(".intro__bg");
+    var countEl = introEl.querySelector(".intro__count");
+    var ruleEl = introEl.querySelector(".intro__rule");
+    var steps = Array.prototype.slice.call(introEl.querySelectorAll(".intro__index li"));
+    var canAnimate = frameEl && imgEl && bgEl && heroFrame && typeof frameEl.animate === "function";
+
+    try {
+      window.sessionStorage.setItem("mg-intro", "1");
+    } catch (e) {}
+
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      root.classList.remove("is-intro");
+      if (heroFrame) markInView(heroFrame, true);
+      enterHero();
+      refreshViewportMetrics();
+      updateParallaxAndScroll();
+      if (heroFrame) {
+        window.setTimeout(function () {
+          developColor(heroFrame);
+        }, 260);
+      }
+    }
+
+    if (!canAnimate || (window.scrollY || 0) > 8) {
+      finish();
+      return;
+    }
+
+    /* Hero plate sits at rest underneath, so the hand-off is pixel-identical */
+    heroFrame.classList.add("is-inview", "is-revealed");
+
+    var MIN_MS = 1500;
+    var MAX_MS = 4200;
+    var start = performance.now();
+    var shown = 0;
+    var real = 0.2;
+    var skipping = false;
+    var geo = null;
+    var imgReady = false;
+    var opened = 0;
+
+    function measure() {
+      var r = heroFrame.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var aw = Math.min(r.width, vw < 640 ? vw * 0.56 : Math.min(360, vw * 0.25));
+      var ah = Math.min(r.height, aw * 1.25);
+      geo = {
+        r: r,
+        dx: vw / 2 - (r.left + r.width / 2),
+        dy: vh / 2 - (r.top + r.height / 2),
+        aw: aw,
+        ah: ah
+      };
+      frameEl.style.left = r.left + "px";
+      frameEl.style.top = r.top + "px";
+      frameEl.style.width = r.width + "px";
+      frameEl.style.height = r.height + "px";
+    }
+
+    function aperture(openW) {
+      var ix = (geo.r.width - openW) / 2;
+      var iy = (geo.r.height - geo.ah) / 2;
+      return "inset(" + iy.toFixed(1) + "px " + ix.toFixed(1) + "px)";
+    }
+
+    function restTransform() {
+      return "translate3d(" + geo.dx.toFixed(1) + "px," + geo.dy.toFixed(1) + "px,0)";
+    }
+
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+
+    function bump(v) {
+      real = Math.max(real, v);
+    }
+    var decode = imgEl.decode ? imgEl.decode() : Promise.resolve();
+    function onImageReady() {
+      imgReady = true;
+      frameEl.classList.add("is-ready");
+      bump(0.75);
+    }
+    decode.then(onImageReady, onImageReady);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { bump(real + 0.15); });
+    }
+    if (document.readyState === "complete") bump(1);
+    else window.addEventListener("load", function () { bump(1); });
+
+    function skip() {
+      skipping = true;
+    }
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (type) {
+      window.addEventListener(type, skip, { passive: true, once: true });
+    });
+
+    function loadTick(now) {
+      var elapsed = now - start;
+      if (elapsed > MAX_MS) imgReady = true;
+      var timeCap = skipping ? 1 : Math.min(1, elapsed / MIN_MS);
+      var target = elapsed > MAX_MS ? 1 : Math.min(real >= 0.75 ? 1 : real, timeCap);
+      shown = Math.min(target, shown + Math.max((target - shown) * (skipping ? 0.35 : 0.1), 0.008));
+
+      /* The shutter stays a hairline slit until the plate has actually decoded */
+      if (imgReady) opened += (shown - opened) * (skipping ? 0.4 : 0.14);
+      var eased = 1 - Math.pow(1 - opened, 3);
+      frameEl.style.transform = restTransform();
+      frameEl.style.clipPath = aperture(1 + (geo.aw - 1) * eased);
+      countEl.textContent = ("00" + Math.round(shown * 100)).slice(-3);
+      ruleEl.style.setProperty("--load", shown.toFixed(3));
+      for (var i = 0; i < steps.length; i++) {
+        steps[i].classList.toggle("is-on", shown >= (i + 1) / (steps.length + 0.5));
+      }
+
+      if (shown >= 1 && opened > 0.985) {
+        develop();
+      } else {
+        window.requestAnimationFrame(loadTick);
+      }
+    }
+
+    function develop() {
+      var dur = skipping ? 260 : 620;
+      var anim = imgEl.animate(
+        [
+          { filter: "invert(1) sepia(0.75) saturate(2.4) hue-rotate(-12deg) contrast(1.05) grayscale(0)" },
+          { filter: "invert(0) sepia(0) saturate(1) hue-rotate(0deg) contrast(1.06) grayscale(1)" }
+        ],
+        { duration: dur, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", fill: "forwards" }
+      );
+      anim.onfinish = function () {
+        window.setTimeout(leave, skipping ? 0 : 160);
+      };
+    }
+
+    function leave() {
+      window.removeEventListener("resize", measure);
+      measure();
+      introEl.classList.add("is-leaving");
+      var flight = 1150;
+      var ease = "cubic-bezier(0.83, 0, 0.17, 1)";
+
+      var fly = frameEl.animate(
+        [
+          { transform: restTransform(), clipPath: aperture(geo.aw) },
+          { transform: "translate3d(0,0,0)", clipPath: "inset(0px 0px)" }
+        ],
+        { duration: flight, easing: ease, fill: "forwards" }
+      );
+      bgEl.animate(
+        [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }],
+        { duration: 980, delay: 240, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "forwards" }
+      );
+      window.setTimeout(function () {
+        document.querySelectorAll(".hero .line-mask, .hero [data-reveal='fade']").forEach(function (el) {
+          markInView(el, false);
+        });
+      }, flight * 0.62);
+      fly.onfinish = finish;
+      window.setTimeout(finish, flight + 1400);
+    }
+
+    window.requestAnimationFrame(loadTick);
+  }
+
+  if (introPending) {
+    runIntro();
+  }
 })();
